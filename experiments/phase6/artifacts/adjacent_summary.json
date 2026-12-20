@@ -1,0 +1,1472 @@
+{
+  "evaluation": {
+    "season": 2026,
+    "games": 1568,
+    "development_games": 1087,
+    "holdout_games": 481,
+    "last_game": "2026-12-17",
+    "strategies": 22,
+    "units": 55,
+    "null_error_pool_games": 3903
+  },
+  "no_edge_average_return_on_stake": -0.04328654029755767,
+  "decision": {
+    "eligible_units": 52,
+    "eligible_blind_units": 39,
+    "selected": [
+      {
+        "unit": "absences_against:moneyline",
+        "development_return_on_stake": 0.06819864946451885,
+        "holdout_return_on_stake": -0.01804830706437315,
+        "holdout_bets": 235,
+        "holdout_interval": [
+          -0.1440313027007306,
+          0.11014232949981974
+        ],
+        "no_edge_p_value": 0.3741,
+        "passes": false
+      },
+      {
+        "unit": "stack_trees:spread",
+        "development_return_on_stake": 0.054212488292986055,
+        "holdout_return_on_stake": -0.05466103574986373,
+        "holdout_bets": 232,
+        "holdout_interval": [
+          -0.1753043544002017,
+          0.06579314001616914
+        ],
+        "no_edge_p_value": 0.5734,
+        "passes": false
+      },
+      {
+        "unit": "miss_boost:total",
+        "development_return_on_stake": 0.04725900934306144,
+        "holdout_return_on_stake": -0.046142092973087225,
+        "holdout_bets": 204,
+        "holdout_interval": [
+          -0.17230528788806515,
+          0.07719643809958698
+        ],
+        "no_edge_p_value": 0.4785,
+        "passes": false
+      }
+    ],
+    "test_level": 0.016666666666666666,
+    "evidence_of_edge": false,
+    "development_positive_units": 16,
+    "holdout_positive_units": 7,
+    "positive_in_both": 4,
+    "rank_correlation": 0.4653803466234098,
+    "rank_correlation_p_value": 0.0005082098042380488,
+    "best_holdout_unit": "upset_boost:moneyline",
+    "best_holdout_return_on_stake": 0.09944214305440484,
+    "best_holdout_unit_blind": true,
+    "best_of_all_no_edge_median": 0.1625389813473037,
+    "best_of_all_no_edge_p95": 0.45291853832442064,
+    "best_of_all_p_value": 0.77355
+  },
+  "monte_carlo_selection": {
+    "stack": "stack_trees",
+    "line_aware": "miss_boost"
+  },
+  "monte_carlo": {
+    "stack_trees": {
+      "draws": {
+        "realized": 250000,
+        "resampled": 250000,
+        "no_edge_null": 250000,
+        "long_run": 250000,
+        "baseline_resampled": 100000,
+        "baseline_null": 100000,
+        "pooled_baseline_resampled": 100000,
+        "long_run_baseline": 100000,
+        "per_history_season": 50000,
+        "roster_view": 0,
+        "total_simulated_seasons": 1650000
+      },
+      "baseline": {
+        "spread": {
+          "bets": 95,
+          "wins": 46,
+          "losses": 47,
+          "pushes": 2,
+          "return_on_bankroll": -0.05205820429507296,
+          "return_on_stake": -0.05479810978428733
+        },
+        "total": {
+          "bets": 121,
+          "wins": 49,
+          "losses": 72,
+          "pushes": 0,
+          "return_on_bankroll": -0.27133033956003566,
+          "return_on_stake": -0.22423995004961622
+        },
+        "moneyline": {
+          "bets": 95,
+          "wins": 37,
+          "losses": 57,
+          "pushes": 1,
+          "return_on_bankroll": 0.005366965441348549,
+          "return_on_stake": 0.005649437306682683
+        },
+        "all": {
+          "bets": 311,
+          "return_on_bankroll": -0.3180215784137601,
+          "return_on_stake": -0.1022577422552283,
+          "max_drawdown": 0.3180215784137601
+        }
+      },
+      "baseline_single_market_runs": {
+        "spread": {
+          "bets": 95,
+          "wins": 46,
+          "losses": 47,
+          "pushes": 2,
+          "return_on_bankroll": -0.05205820429507296,
+          "return_on_stake": -0.05479810978428733
+        },
+        "total": {
+          "bets": 121,
+          "wins": 49,
+          "losses": 72,
+          "pushes": 0,
+          "return_on_bankroll": -0.27133033956003566,
+          "return_on_stake": -0.22423995004961622
+        },
+        "moneyline": {
+          "bets": 95,
+          "wins": 37,
+          "losses": 57,
+          "pushes": 1,
+          "return_on_bankroll": 0.005366965441348549,
+          "return_on_stake": 0.005649437306682683
+        }
+      },
+      "baseline_return_by_seed": [
+        -0.3180215784137601,
+        -0.3321945369177426,
+        -0.29099807570556946,
+        -0.3328896913970605,
+        -0.06654482918138482,
+        -0.19822532998906284,
+        -0.17051231879332196,
+        -0.13986589193287557,
+        -0.16481047403449067,
+        -0.1958152933951457
+      ],
+      "baseline_resampled": {
+        "draws": 100000,
+        "mean": -0.3181470456791249,
+        "p05": -0.7111255627774953,
+        "p25": -0.48096403313731745,
+        "median": -0.32086227726602534,
+        "p75": -0.15772281009181355,
+        "p95": 0.07853757843584207,
+        "share_profitable": 0.09311,
+        "share_down_10pct_or_more": 0.81893,
+        "share_down_50pct_or_more": 0.22489,
+        "share_up_10pct_or_more": 0.042,
+        "median_return_on_stake": -0.10333074539512029,
+        "mean_return_on_stake": -0.10272310239616989,
+        "median_bets": 311.0,
+        "median_max_drawdown": 0.3908258426854453,
+        "p95_max_drawdown": 0.7263635450542076
+      },
+      "baseline_null": {
+        "draws": 100000,
+        "mean": -0.13238531599235823,
+        "p05": -0.5196738420285816,
+        "p25": -0.2948134002562065,
+        "median": -0.13624394608233492,
+        "p75": 0.02725458642035844,
+        "p95": 0.2645822137410562,
+        "share_profitable": 0.28726,
+        "share_down_10pct_or_more": 0.55986,
+        "share_down_50pct_or_more": 0.0593,
+        "share_up_10pct_or_more": 0.16361,
+        "median_return_on_stake": -0.04380834279174757,
+        "mean_return_on_stake": -0.042579435659787265,
+        "median_bets": 311.0,
+        "median_max_drawdown": 0.2559750066463659,
+        "p95_max_drawdown": 0.554245360178382
+      },
+      "baseline_percentile_in_null": 0.21944,
+      "realized": {
+        "draws": 250000,
+        "mean": -0.2021161129852335,
+        "p05": -0.5672608319395677,
+        "p25": -0.3070617365723515,
+        "median": -0.1705924468826548,
+        "p75": -0.07350744553276234,
+        "p95": 0.06002345504906135,
+        "share_profitable": 0.099364,
+        "share_down_10pct_or_more": 0.678568,
+        "share_down_50pct_or_more": 0.079208,
+        "share_up_10pct_or_more": 0.03208,
+        "median_return_on_stake": -0.16710904457400774,
+        "mean_return_on_stake": -0.16757774347176072,
+        "median_bets": 71.0,
+        "median_max_drawdown": 0.24620043656138085,
+        "p95_max_drawdown": 0.5965881160159756
+      },
+      "realized_groups": {
+        "markets": {
+          "Spread": {
+            "draws": 35708,
+            "mean": -0.13044565026048796,
+            "p05": -0.3110987653352101,
+            "p25": -0.19096969761579077,
+            "median": -0.11651484901998027,
+            "p75": -0.05958145979916987,
+            "p95": 0.0005549564638781461,
+            "share_profitable": 0.05108099025428475,
+            "share_down_10pct_or_more": 0.5686960905119302,
+            "share_down_50pct_or_more": 0.00028004928867480676,
+            "share_up_10pct_or_more": 0.0047888428363391956
+          },
+          "Total": {
+            "draws": 35672,
+            "mean": -0.2335607644322792,
+            "p05": -0.5832881614449776,
+            "p25": -0.3130374059808053,
+            "median": -0.19273273790701956,
+            "p75": -0.10892495949107356,
+            "p95": -0.03582351989829933,
+            "share_profitable": 0.0029154518950437317,
+            "share_down_10pct_or_more": 0.7767436644987665,
+            "share_down_50pct_or_more": 0.08104395604395605,
+            "share_up_10pct_or_more": 2.8033191298497423e-05
+          },
+          "Moneyline": {
+            "draws": 35762,
+            "mean": -0.012067169015341833,
+            "p05": -0.20597683214424875,
+            "p25": -0.08392524990504635,
+            "median": -0.01618886094569494,
+            "p75": 0.052942458782887836,
+            "p95": 0.19443479875695088,
+            "share_profitable": 0.43330909904367765,
+            "share_down_10pct_or_more": 0.20577708181869023,
+            "share_down_50pct_or_more": 8.388792573122309e-05,
+            "share_up_10pct_or_more": 0.1476147866450422
+          },
+          "Spread + total": {
+            "draws": 35430,
+            "mean": -0.31481281573908365,
+            "p05": -0.6755195258439095,
+            "p25": -0.4242756959034357,
+            "median": -0.2840310095549455,
+            "p75": -0.17114709469491,
+            "p95": -0.07160255332881066,
+            "share_profitable": 0.0019192774484899802,
+            "share_down_10pct_or_more": 0.9012136607394863,
+            "share_down_50pct_or_more": 0.1593847022297488,
+            "share_up_10pct_or_more": 2.8224668360146768e-05
+          },
+          "Spread + moneyline": {
+            "draws": 35680,
+            "mean": -0.15081280111599388,
+            "p05": -0.42882498704992195,
+            "p25": -0.2508080735156806,
+            "median": -0.14195865048491646,
+            "p75": -0.05732340573285982,
+            "p95": 0.11511171135555628,
+            "share_profitable": 0.13424887892376683,
+            "share_down_10pct_or_more": 0.620487668161435,
+            "share_down_50pct_or_more": 0.02219730941704036,
+            "share_up_10pct_or_more": 0.056362107623318385
+          },
+          "Total + moneyline": {
+            "draws": 35765,
+            "mean": -0.24286366368283618,
+            "p05": -0.565554127309575,
+            "p25": -0.3464954253234538,
+            "median": -0.21697599513753507,
+            "p75": -0.11327780974281643,
+            "p95": -0.004562620060733897,
+            "share_profitable": 0.04551936250524256,
+            "share_down_10pct_or_more": 0.7844261149168181,
+            "share_down_50pct_or_more": 0.08773941003774641,
+            "share_up_10pct_or_more": 0.008751572766671326
+          },
+          "All three": {
+            "draws": 35983,
+            "mean": -0.3303535431337278,
+            "p05": -0.698794239716338,
+            "p25": -0.4614457947030694,
+            "median": -0.3075123159978683,
+            "p75": -0.17747246087506507,
+            "p95": -0.046578412973006106,
+            "share_profitable": 0.02587332907206181,
+            "share_down_10pct_or_more": 0.893310730066976,
+            "share_down_50pct_or_more": 0.20345718811661062,
+            "share_up_10pct_or_more": 0.00678097990717839
+          }
+        },
+        "staking": {
+          "flat": {
+            "draws": 125117,
+            "mean": -0.20461387556872343,
+            "p05": -0.6232034419163854,
+            "p25": -0.3084574850758759,
+            "median": -0.1673370595965189,
+            "p75": -0.07095277084172835,
+            "p95": 0.08339831151089365,
+            "share_profitable": 0.11612330858316616,
+            "share_down_10pct_or_more": 0.6716992894650607,
+            "share_down_50pct_or_more": 0.09380020300998265,
+            "share_up_10pct_or_more": 0.042128567660669615
+          },
+          "proportional": {
+            "draws": 62251,
+            "mean": -0.18835163429413954,
+            "p05": -0.4989305362354908,
+            "p25": -0.2862142837117659,
+            "median": -0.1682025416129378,
+            "p75": -0.07956780612270997,
+            "p95": 0.05717765889766979,
+            "share_profitable": 0.09493823392395302,
+            "share_down_10pct_or_more": 0.6909607877785096,
+            "share_down_50pct_or_more": 0.04947711683346452,
+            "share_up_10pct_or_more": 0.030762558031196287
+          },
+          "kelly": {
+            "draws": 62632,
+            "mean": -0.2108071974443084,
+            "p05": -0.5482186622385852,
+            "p25": -0.32702411397299214,
+            "median": -0.18094572138923876,
+            "p75": -0.07250725009763365,
+            "p95": 0.01755268325472293,
+            "share_profitable": 0.07028356111891684,
+            "share_down_10pct_or_more": 0.6799718993485758,
+            "share_down_50pct_or_more": 0.07960786818239877,
+            "share_up_10pct_or_more": 0.013315876868054669
+          }
+        },
+        "pricing": {
+          "closing": {
+            "draws": 124999,
+            "mean": -0.20681963097404685,
+            "p05": -0.5708719019101108,
+            "p25": -0.3104603951878163,
+            "median": -0.17361181774341206,
+            "p75": -0.07623993302437959,
+            "p95": 0.04758154140402,
+            "share_profitable": 0.09108872870982967,
+            "share_down_10pct_or_more": 0.685733485867887,
+            "share_down_50pct_or_more": 0.08069664557316458,
+            "share_up_10pct_or_more": 0.026088208705669646
+          },
+          "flat_110": {
+            "draws": 62444,
+            "mean": -0.20802987438793027,
+            "p05": -0.578607085858156,
+            "p25": -0.31326168851519065,
+            "median": -0.1739732879270886,
+            "p75": -0.0752014525000668,
+            "p95": 0.04761089716890568,
+            "share_profitable": 0.09195439113445647,
+            "share_down_10pct_or_more": 0.6847255140605983,
+            "share_down_50pct_or_more": 0.08457177631157517,
+            "share_up_10pct_or_more": 0.026631862148485043
+          },
+          "reduced": {
+            "draws": 62557,
+            "mean": -0.18681464453064522,
+            "p05": -0.5475614700063303,
+            "p25": -0.2932923018281982,
+            "median": -0.16184398468116834,
+            "p75": -0.06703353428857262,
+            "p95": 0.09880052218043965,
+            "share_profitable": 0.12329555445433764,
+            "share_down_10pct_or_more": 0.6581038093258947,
+            "share_down_50pct_or_more": 0.07087935802548076,
+            "share_up_10pct_or_more": 0.049490864331729466
+          }
+        }
+      },
+      "resampled": {
+        "draws": 250000,
+        "mean": -0.19606619750781284,
+        "p05": -0.671991332847841,
+        "p25": -0.3364048546928182,
+        "median": -0.1680260586999192,
+        "p75": -0.04894793683480689,
+        "p95": 0.18669136543540554,
+        "share_profitable": 0.161332,
+        "share_down_10pct_or_more": 0.639648,
+        "share_down_50pct_or_more": 0.118844,
+        "share_up_10pct_or_more": 0.080744,
+        "median_return_on_stake": -0.16407921381068175,
+        "mean_return_on_stake": -0.170790002589442,
+        "median_bets": 71.0,
+        "median_max_drawdown": 0.2669453286655611,
+        "p95_max_drawdown": 0.7081547297381275
+      },
+      "no_edge_null": {
+        "draws": 250000,
+        "mean": -0.06124795531057528,
+        "p05": -0.4598670412979326,
+        "p25": -0.17391431322515605,
+        "median": -0.048608741427883906,
+        "p75": 0.048484071161345565,
+        "p95": 0.2993191828589967,
+        "share_profitable": 0.364268,
+        "share_down_10pct_or_more": 0.377184,
+        "share_down_50pct_or_more": 0.040428,
+        "share_up_10pct_or_more": 0.1721,
+        "median_return_on_stake": -0.046411091871992785,
+        "mean_return_on_stake": -0.04282909214061564,
+        "median_bets": 71.0,
+        "median_max_drawdown": 0.15944296428554805,
+        "p95_max_drawdown": 0.5352821272970897
+      },
+      "seasons": {
+        "2021": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 162,
+              "wins": 86,
+              "losses": 73,
+              "pushes": 3,
+              "return_on_bankroll": 0.0699447692829883,
+              "return_on_stake": 0.04317578350801747
+            },
+            "total": {
+              "bets": 137,
+              "wins": 74,
+              "losses": 62,
+              "pushes": 1,
+              "return_on_bankroll": 0.07163366910689604,
+              "return_on_stake": 0.05228734971306279
+            },
+            "moneyline": {
+              "bets": 162,
+              "wins": 54,
+              "losses": 107,
+              "pushes": 1,
+              "return_on_bankroll": 0.12564733650291995,
+              "return_on_stake": 0.0775600842610617
+            },
+            "all": {
+              "bets": 461,
+              "return_on_bankroll": 0.2672257748928044,
+              "return_on_stake": 0.05796654552989247,
+              "max_drawdown": 0.14624036379605765
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.05740745891935916,
+            "p05": -0.37749107711113294,
+            "p25": -0.17115696372896305,
+            "median": -0.051603375305352917,
+            "p75": 0.050355456353443295,
+            "p95": 0.25226017789643507,
+            "share_profitable": 0.36632,
+            "share_down_10pct_or_more": 0.38344,
+            "share_down_50pct_or_more": 0.0129,
+            "share_up_10pct_or_more": 0.16946,
+            "median_return_on_stake": -0.030083523665038484,
+            "mean_return_on_stake": -0.05477029518063999,
+            "median_bets": 103.0,
+            "median_max_drawdown": 0.20311285560176423,
+            "p95_max_drawdown": 0.4765145432842566
+          }
+        },
+        "2022": {
+          "games": 271,
+          "baseline": {
+            "spread": {
+              "bets": 129,
+              "wins": 73,
+              "losses": 50,
+              "pushes": 6,
+              "return_on_bankroll": 0.18429624833586683,
+              "return_on_stake": 0.14286530878749365
+            },
+            "total": {
+              "bets": 145,
+              "wins": 64,
+              "losses": 79,
+              "pushes": 2,
+              "return_on_bankroll": -0.19244556966696577,
+              "return_on_stake": -0.13272108252894188
+            },
+            "moneyline": {
+              "bets": 129,
+              "wins": 43,
+              "losses": 86,
+              "pushes": 0,
+              "return_on_bankroll": -0.14023225243957663,
+              "return_on_stake": -0.10870717243378031
+            },
+            "all": {
+              "bets": 403,
+              "return_on_bankroll": -0.1483815737706753,
+              "return_on_stake": -0.03681924907460931,
+              "max_drawdown": 0.25008955837064983
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.17272581097112327,
+            "p05": -0.5725472749627364,
+            "p25": -0.3094573565698213,
+            "median": -0.15096722530879259,
+            "p75": -0.03376002823624233,
+            "p95": 0.1741781617236883,
+            "share_profitable": 0.19418,
+            "share_down_10pct_or_more": 0.60862,
+            "share_down_50pct_or_more": 0.08222,
+            "share_up_10pct_or_more": 0.08468,
+            "median_return_on_stake": -0.10283947877215313,
+            "mean_return_on_stake": -0.10387300814206264,
+            "median_bets": 90.0,
+            "median_max_drawdown": 0.2289988203136592,
+            "p95_max_drawdown": 0.6131594973010749
+          }
+        },
+        "2023": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 117,
+              "wins": 58,
+              "losses": 54,
+              "pushes": 5,
+              "return_on_bankroll": -0.010700880658941276,
+              "return_on_stake": -0.009146051845248951
+            },
+            "total": {
+              "bets": 133,
+              "wins": 66,
+              "losses": 65,
+              "pushes": 2,
+              "return_on_bankroll": -0.05035290796160363,
+              "return_on_stake": -0.03785932929443882
+            },
+            "moneyline": {
+              "bets": 117,
+              "wins": 39,
+              "losses": 78,
+              "pushes": 0,
+              "return_on_bankroll": -0.02681714943583721,
+              "return_on_stake": -0.0229206405434506
+            },
+            "all": {
+              "bets": 367,
+              "return_on_bankroll": -0.08787093805638235,
+              "return_on_stake": -0.023943034892747166,
+              "max_drawdown": 0.34003559030185804
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.07588778626333374,
+            "p05": -0.344136504776737,
+            "p25": -0.14050821459956905,
+            "median": -0.04954176587076309,
+            "p75": 0.010924212856769144,
+            "p95": 0.11350043907101648,
+            "share_profitable": 0.29346,
+            "share_down_10pct_or_more": 0.34132,
+            "share_down_50pct_or_more": 0.0159,
+            "share_up_10pct_or_more": 0.06178,
+            "median_return_on_stake": -0.03612864747973131,
+            "mean_return_on_stake": -0.03741281744624933,
+            "median_bets": 90.0,
+            "median_max_drawdown": 0.1486792796349618,
+            "p95_max_drawdown": 0.5126280083948194
+          }
+        },
+        "2024": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 136,
+              "wins": 73,
+              "losses": 62,
+              "pushes": 1,
+              "return_on_bankroll": 0.05137579935393015,
+              "return_on_stake": 0.0377763230543604
+            },
+            "total": {
+              "bets": 129,
+              "wins": 63,
+              "losses": 65,
+              "pushes": 1,
+              "return_on_bankroll": -0.07864736144787293,
+              "return_on_stake": -0.060966946858816214
+            },
+            "moneyline": {
+              "bets": 136,
+              "wins": 49,
+              "losses": 87,
+              "pushes": 0,
+              "return_on_bankroll": -0.13356865820926336,
+              "return_on_stake": -0.09821224868328188
+            },
+            "all": {
+              "bets": 401,
+              "return_on_bankroll": -0.160840220303206,
+              "return_on_stake": -0.040109780624240934,
+              "max_drawdown": 0.3617067143179923
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.06586493934935564,
+            "p05": -0.45501083664963066,
+            "p25": -0.1373854157971536,
+            "median": -0.032089111635326406,
+            "p75": 0.04464179068082719,
+            "p95": 0.18582374788759476,
+            "share_profitable": 0.39044,
+            "share_down_10pct_or_more": 0.31798,
+            "share_down_50pct_or_more": 0.04014,
+            "share_up_10pct_or_more": 0.13462,
+            "median_return_on_stake": -0.02574356960536646,
+            "mean_return_on_stake": -0.022623035275264807,
+            "median_bets": 90.0,
+            "median_max_drawdown": 0.16328174212788626,
+            "p95_max_drawdown": 0.5863106602365112
+          }
+        },
+        "2025": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 137,
+              "wins": 68,
+              "losses": 69,
+              "pushes": 0,
+              "return_on_bankroll": -0.07475539864461092,
+              "return_on_stake": -0.054565984412124756
+            },
+            "total": {
+              "bets": 144,
+              "wins": 69,
+              "losses": 75,
+              "pushes": 0,
+              "return_on_bankroll": -0.12270350298624173,
+              "return_on_stake": -0.08521076596266786
+            },
+            "moneyline": {
+              "bets": 137,
+              "wins": 45,
+              "losses": 91,
+              "pushes": 1,
+              "return_on_bankroll": -0.17629129086834794,
+              "return_on_stake": -0.12867977435645833
+            },
+            "all": {
+              "bets": 418,
+              "return_on_bankroll": -0.3737501924992005,
+              "return_on_stake": -0.08941392165052645,
+              "max_drawdown": 0.43250855953051504
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.22266898852543926,
+            "p05": -0.6460771415590837,
+            "p25": -0.32713875190989783,
+            "median": -0.17658791434636573,
+            "p75": -0.07216144725410822,
+            "p95": 0.020233549543108003,
+            "share_profitable": 0.07822,
+            "share_down_10pct_or_more": 0.67822,
+            "share_down_50pct_or_more": 0.10526,
+            "share_up_10pct_or_more": 0.01012,
+            "median_return_on_stake": -0.10538681441746389,
+            "mean_return_on_stake": -0.11340913726766531,
+            "median_bets": 90.0,
+            "median_max_drawdown": 0.26138184472180126,
+            "p95_max_drawdown": 0.6939045989932066
+          }
+        }
+      },
+      "pooled_baseline": {
+        "spread": {
+          "bets": 776,
+          "wins": 404,
+          "losses": 355,
+          "pushes": 17,
+          "return_on_bankroll": 0.16810233337416003,
+          "return_on_stake": 0.02166267182656702
+        },
+        "total": {
+          "bets": 809,
+          "wins": 385,
+          "losses": 418,
+          "pushes": 6,
+          "return_on_bankroll": -0.6438460125158237,
+          "return_on_stake": -0.07958541563854436
+        },
+        "moneyline": {
+          "bets": 776,
+          "wins": 267,
+          "losses": 506,
+          "pushes": 3,
+          "return_on_bankroll": -0.3458950490087567,
+          "return_on_stake": -0.04457410425370578
+        },
+        "all": {
+          "bets": 2361,
+          "return_on_bankroll": -0.8216387281504188,
+          "return_on_stake": -0.03480045439010677,
+          "max_drawdown": 0.8737445081008653
+        }
+      },
+      "pooled_baseline_return_on_stake_interval": [
+        -0.088392426576134,
+        0.019595802455952605
+      ],
+      "long_run": {
+        "draws": 250000,
+        "mean": -0.10299691207554426,
+        "p05": -0.5185667285309269,
+        "p25": -0.22219797334129782,
+        "median": -0.08198738102581021,
+        "p75": 0.019354155463201017,
+        "p95": 0.24700396491420715,
+        "share_profitable": 0.293248,
+        "share_down_10pct_or_more": 0.459136,
+        "share_down_50pct_or_more": 0.055628,
+        "share_up_10pct_or_more": 0.13256,
+        "median_return_on_stake": -0.07424389122673142,
+        "mean_return_on_stake": -0.08239021630079987,
+        "median_bets": 72.0,
+        "median_max_drawdown": 0.1818844203696725,
+        "p95_max_drawdown": 0.5822704992485395
+      },
+      "long_run_baseline": {
+        "draws": 100000,
+        "mean": -0.10978069338263337,
+        "p05": -0.5039044390941567,
+        "p25": -0.27507943141881047,
+        "median": -0.11256651384986421,
+        "p75": 0.053097706884960405,
+        "p95": 0.2939464333593428,
+        "share_profitable": 0.32287,
+        "share_down_10pct_or_more": 0.52091,
+        "share_down_50pct_or_more": 0.05186,
+        "share_up_10pct_or_more": 0.19322,
+        "median_return_on_stake": -0.035812863493097105,
+        "mean_return_on_stake": -0.03493858782867499,
+        "median_bets": 315.0,
+        "median_max_drawdown": 0.24430099160871754,
+        "p95_max_drawdown": 0.5442775592765215
+      },
+      "roster_view": {},
+      "thresholds": {
+        "spread": 2.316115964007057,
+        "total": 1.8991991757292297,
+        "spread_max": 5.0563925536269885,
+        "total_max": 3.9820191833409964
+      }
+    },
+    "miss_boost": {
+      "draws": {
+        "realized": 250000,
+        "resampled": 250000,
+        "no_edge_null": 250000,
+        "long_run": 250000,
+        "baseline_resampled": 100000,
+        "baseline_null": 100000,
+        "pooled_baseline_resampled": 100000,
+        "long_run_baseline": 100000,
+        "per_history_season": 50000,
+        "roster_view": 0,
+        "total_simulated_seasons": 1650000
+      },
+      "baseline": {
+        "spread": {
+          "bets": 68,
+          "wins": 33,
+          "losses": 32,
+          "pushes": 3,
+          "return_on_bankroll": -0.022487351714200625,
+          "return_on_stake": -0.033069634873824444
+        },
+        "total": {
+          "bets": 75,
+          "wins": 42,
+          "losses": 33,
+          "pushes": 0,
+          "return_on_bankroll": 0.05252553819376479,
+          "return_on_stake": 0.0700340509250197
+        },
+        "moneyline": {
+          "bets": 68,
+          "wins": 40,
+          "losses": 28,
+          "pushes": 0,
+          "return_on_bankroll": -0.03707210606909504,
+          "return_on_stake": -0.05451780304278681
+        },
+        "all": {
+          "bets": 211,
+          "return_on_bankroll": -0.007033919589530702,
+          "return_on_stake": -0.003333611179872452,
+          "max_drawdown": 0.07021387559724135
+        }
+      },
+      "baseline_single_market_runs": {
+        "spread": {
+          "bets": 68,
+          "wins": 33,
+          "losses": 32,
+          "pushes": 3,
+          "return_on_bankroll": -0.022487351714200625,
+          "return_on_stake": -0.033069634873824444
+        },
+        "total": {
+          "bets": 75,
+          "wins": 42,
+          "losses": 33,
+          "pushes": 0,
+          "return_on_bankroll": 0.05252553819376479,
+          "return_on_stake": 0.0700340509250197
+        },
+        "moneyline": {
+          "bets": 68,
+          "wins": 40,
+          "losses": 28,
+          "pushes": 0,
+          "return_on_bankroll": -0.03707210606909504,
+          "return_on_stake": -0.05451780304278681
+        }
+      },
+      "baseline_return_by_seed": [
+        -0.007033919589530702,
+        0.020833086316490945,
+        0.10440602282061429,
+        0.029638677697622295,
+        0.08684588430524265,
+        0.11858443380511852,
+        -0.04820601755159448,
+        0.0751432015501654,
+        0.145953827893889,
+        0.06629616088451495
+      ],
+      "baseline_resampled": {
+        "draws": 100000,
+        "mean": -0.006708248201437574,
+        "p05": -0.25901335065354686,
+        "p25": -0.11042411405441871,
+        "median": -0.007339615762031848,
+        "p75": 0.09665043951552876,
+        "p95": 0.24603696844065784,
+        "share_profitable": 0.48131,
+        "share_down_10pct_or_more": 0.27185,
+        "share_down_50pct_or_more": 0.00073,
+        "share_up_10pct_or_more": 0.24368,
+        "median_return_on_stake": -0.003475297538497158,
+        "mean_return_on_stake": -0.003188169295934272,
+        "median_bets": 211.0,
+        "median_max_drawdown": 0.14799189362130866,
+        "p95_max_drawdown": 0.31331713109983456
+      },
+      "baseline_null": {
+        "draws": 100000,
+        "mean": -0.0936954668669951,
+        "p05": -0.3636401871162965,
+        "p25": -0.20599928406166526,
+        "median": -0.0944747859362784,
+        "p75": 0.017809893293176948,
+        "p95": 0.18004017935950348,
+        "share_profitable": 0.28488,
+        "share_down_10pct_or_more": 0.48674,
+        "share_down_50pct_or_more": 0.00628,
+        "share_up_10pct_or_more": 0.12027,
+        "median_return_on_stake": -0.04477478006458693,
+        "mean_return_on_stake": -0.04440543453412089,
+        "median_bets": 211.0,
+        "median_max_drawdown": 0.18060797839001563,
+        "p95_max_drawdown": 0.3913387809888225
+      },
+      "baseline_percentile_in_null": 0.70076,
+      "realized": {
+        "draws": 250000,
+        "mean": -0.007368414086361132,
+        "p05": -0.17236809647641174,
+        "p25": -0.05887218156990809,
+        "median": -0.01105441757196629,
+        "p75": 0.03220543174106705,
+        "p95": 0.17747895693793206,
+        "share_profitable": 0.416464,
+        "share_down_10pct_or_more": 0.138788,
+        "share_down_50pct_or_more": 0.00056,
+        "share_up_10pct_or_more": 0.108944,
+        "median_return_on_stake": -0.020803411511736383,
+        "mean_return_on_stake": -0.04192554441097024,
+        "median_bets": 51.0,
+        "median_max_drawdown": 0.09489211235033718,
+        "p95_max_drawdown": 0.2811172196914093
+      },
+      "realized_groups": {
+        "markets": {
+          "Spread": {
+            "draws": 35708,
+            "mean": 0.011438806527883571,
+            "p05": -0.09059347073501751,
+            "p25": -0.027528721067829942,
+            "median": -0.0009925682472431419,
+            "p75": 0.03644314146352384,
+            "p95": 0.1526611817058629,
+            "share_profitable": 0.4828609835331018,
+            "share_down_10pct_or_more": 0.038338747619581046,
+            "share_down_50pct_or_more": 0.0,
+            "share_up_10pct_or_more": 0.09801725103618236
+          },
+          "Total": {
+            "draws": 35672,
+            "mean": 0.035101309404525716,
+            "p05": -0.06237592072233545,
+            "p25": -0.010014951068610972,
+            "median": 0.014063929782209383,
+            "p75": 0.05661061931669664,
+            "p95": 0.21018126330550854,
+            "share_profitable": 0.6426048441354564,
+            "share_down_10pct_or_more": 0.015922852657546536,
+            "share_down_50pct_or_more": 0.0,
+            "share_up_10pct_or_more": 0.15359385512446738
+          },
+          "Moneyline": {
+            "draws": 35762,
+            "mean": -0.04427834962607891,
+            "p05": -0.17850491061425405,
+            "p25": -0.08053087819571825,
+            "median": -0.03585972314936675,
+            "p75": -0.005442172971683923,
+            "p95": 0.06781455437701744,
+            "share_profitable": 0.21248811587718808,
+            "share_down_10pct_or_more": 0.18069459202505453,
+            "share_down_50pct_or_more": 0.00030758906101448463,
+            "share_up_10pct_or_more": 0.028745595883899112
+          },
+          "Spread + total": {
+            "draws": 35430,
+            "mean": 0.03538060604857786,
+            "p05": -0.10591990087087588,
+            "p25": -0.023984778184219374,
+            "median": 0.012699206296622467,
+            "p75": 0.0730439957700314,
+            "p95": 0.24570300725473834,
+            "share_profitable": 0.5864803838554897,
+            "share_down_10pct_or_more": 0.05633643804685295,
+            "share_down_50pct_or_more": 2.8224668360146768e-05,
+            "share_up_10pct_or_more": 0.19077053344623202
+          },
+          "Spread + moneyline": {
+            "draws": 35680,
+            "mean": -0.048882083367573964,
+            "p05": -0.22993380600219457,
+            "p25": -0.10981488401219713,
+            "median": -0.04748618306356367,
+            "p75": -0.00021242771863633214,
+            "p95": 0.13240523765964515,
+            "share_profitable": 0.2492152466367713,
+            "share_down_10pct_or_more": 0.2794282511210762,
+            "share_down_50pct_or_more": 0.0013733183856502243,
+            "share_up_10pct_or_more": 0.06891816143497757
+          },
+          "Total + moneyline": {
+            "draws": 35765,
+            "mean": -0.020876134845222414,
+            "p05": -0.1864449866421083,
+            "p25": -0.07375159136873999,
+            "median": -0.022404987185670966,
+            "p75": 0.02449126590806472,
+            "p95": 0.15668363782376726,
+            "share_profitable": 0.3648818677477981,
+            "share_down_10pct_or_more": 0.1736614008108486,
+            "share_down_50pct_or_more": 0.0005032853348245492,
+            "share_up_10pct_or_more": 0.09481336502166923
+          },
+          "All three": {
+            "draws": 35983,
+            "mean": -0.01895337158783457,
+            "p05": -0.23001080223606896,
+            "p25": -0.09060504764738414,
+            "median": -0.02574291353744107,
+            "p75": 0.03470546539773034,
+            "p95": 0.22298650837131606,
+            "share_profitable": 0.3788177750604452,
+            "share_down_10pct_or_more": 0.2256899091237529,
+            "share_down_50pct_or_more": 0.0016952449767945975,
+            "share_up_10pct_or_more": 0.12839396381624657
+          }
+        },
+        "staking": {
+          "flat": {
+            "draws": 125117,
+            "mean": 0.005629983594561319,
+            "p05": -0.16901005204103023,
+            "p25": -0.05188698769304578,
+            "median": -0.0032487560719499653,
+            "p75": 0.05157887281515583,
+            "p95": 0.21086972262229406,
+            "share_profitable": 0.4798148932599087,
+            "share_down_10pct_or_more": 0.1266414635900797,
+            "share_down_50pct_or_more": 0.000879177090243532,
+            "share_up_10pct_or_more": 0.1473580728438182
+          },
+          "proportional": {
+            "draws": 62251,
+            "mean": -0.0008722173942674418,
+            "p05": -0.17302943760404843,
+            "p25": -0.05891217221554962,
+            "median": -0.009096382028105365,
+            "p75": 0.042360815598643464,
+            "p95": 0.20060099406796172,
+            "share_profitable": 0.4422579556954908,
+            "share_down_10pct_or_more": 0.14019051902780677,
+            "share_down_50pct_or_more": 0.0004658559701852179,
+            "share_up_10pct_or_more": 0.12952402371046248
+          },
+          "kelly": {
+            "draws": 62632,
+            "mean": -0.03979138098704287,
+            "p05": -0.1770936253239538,
+            "p25": -0.0706081911701042,
+            "median": -0.02425688238818724,
+            "p75": 0.001161394693253326,
+            "p95": 0.04589128093904885,
+            "share_profitable": 0.26427385362115213,
+            "share_down_10pct_or_more": 0.16165857708519607,
+            "share_down_50pct_or_more": 1.596627921829097e-05,
+            "share_up_10pct_or_more": 0.011751181504662154
+          }
+        },
+        "pricing": {
+          "closing": {
+            "draws": 124999,
+            "mean": -0.014571660190478456,
+            "p05": -0.17969843642938532,
+            "p25": -0.0632618361735115,
+            "median": -0.014677681728706204,
+            "p75": 0.027025473376391274,
+            "p95": 0.15737554744947835,
+            "share_profitable": 0.39911519292154335,
+            "share_down_10pct_or_more": 0.14980919847358778,
+            "share_down_50pct_or_more": 0.0006640053120424963,
+            "share_up_10pct_or_more": 0.09385675085400683
+          },
+          "flat_110": {
+            "draws": 62444,
+            "mean": -0.014197310896710572,
+            "p05": -0.17425367024372654,
+            "p25": -0.06165549789722871,
+            "median": -0.014294976017595773,
+            "p75": 0.023419926293838322,
+            "p95": 0.15870708492674682,
+            "share_profitable": 0.37502402152328485,
+            "share_down_10pct_or_more": 0.14233553263724297,
+            "share_down_50pct_or_more": 0.000848760489398501,
+            "share_up_10pct_or_more": 0.09360386906668375
+          },
+          "reduced": {
+            "draws": 62557,
+            "mean": 0.01384139764044837,
+            "p05": -0.15450474582513196,
+            "p25": -0.04629365848836464,
+            "median": -0.0009975559717357863,
+            "p75": 0.05317871251250361,
+            "p95": 0.23220075367804158,
+            "share_profitable": 0.49249484470163213,
+            "share_down_10pct_or_more": 0.11322473903799735,
+            "share_down_50pct_or_more": 6.3941685183113e-05,
+            "share_up_10pct_or_more": 0.15440318429592212
+          }
+        }
+      },
+      "resampled": {
+        "draws": 250000,
+        "mean": -0.004334426528511378,
+        "p05": -0.26685259116656707,
+        "p25": -0.08516533058584941,
+        "median": -0.01115903763186099,
+        "p75": 0.06001854140203233,
+        "p95": 0.2877826847225991,
+        "share_profitable": 0.443724,
+        "share_down_10pct_or_more": 0.218484,
+        "share_down_50pct_or_more": 0.00812,
+        "share_up_10pct_or_more": 0.178944,
+        "median_return_on_stake": -0.021996746414742616,
+        "mean_return_on_stake": -0.04110692307317306,
+        "median_bets": 49.0,
+        "median_max_drawdown": 0.11633049803253481,
+        "p95_max_drawdown": 0.3876127140887917
+      },
+      "no_edge_null": {
+        "draws": 250000,
+        "mean": -0.044101039167742606,
+        "p05": -0.3302923527353216,
+        "p25": -0.11063781544553883,
+        "median": -0.025817568702959537,
+        "p75": 0.03263677607495641,
+        "p95": 0.18987396022578767,
+        "share_profitable": 0.377828,
+        "share_down_10pct_or_more": 0.272016,
+        "share_down_50pct_or_more": 0.016868,
+        "share_up_10pct_or_more": 0.11856,
+        "median_return_on_stake": -0.043127753266968466,
+        "mean_return_on_stake": -0.04059131781757155,
+        "median_bets": 51.0,
+        "median_max_drawdown": 0.10252068008761678,
+        "p95_max_drawdown": 0.3987038749627621
+      },
+      "seasons": {
+        "2021": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 188,
+              "wins": 102,
+              "losses": 83,
+              "pushes": 3,
+              "return_on_bankroll": 0.1330588153922337,
+              "return_on_stake": 0.07077596563416684
+            },
+            "total": {
+              "bets": 178,
+              "wins": 97,
+              "losses": 78,
+              "pushes": 3,
+              "return_on_bankroll": 0.12753856196315105,
+              "return_on_stake": 0.07165087750738822
+            },
+            "moneyline": {
+              "bets": 188,
+              "wins": 102,
+              "losses": 86,
+              "pushes": 0,
+              "return_on_bankroll": 0.1369147578297948,
+              "return_on_stake": 0.07282699884563551
+            },
+            "all": {
+              "bets": 554,
+              "return_on_bankroll": 0.3975121351851796,
+              "return_on_stake": 0.0717530929937147,
+              "max_drawdown": 0.11020504563318878
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": 0.47475831250354605,
+            "p05": 0.013650857221678222,
+            "p25": 0.15927434741347873,
+            "median": 0.333556971689154,
+            "p75": 0.6295646580677218,
+            "p95": 1.3867386369560233,
+            "share_profitable": 0.9586,
+            "share_down_10pct_or_more": 0.01306,
+            "share_down_50pct_or_more": 0.00024,
+            "share_up_10pct_or_more": 0.8461,
+            "median_return_on_stake": 0.17063159645040335,
+            "mean_return_on_stake": 0.17514978140576576,
+            "median_bets": 124.0,
+            "median_max_drawdown": 0.10709034632303216,
+            "p95_max_drawdown": 0.3156207134320907
+          }
+        },
+        "2022": {
+          "games": 271,
+          "baseline": {
+            "spread": {
+              "bets": 137,
+              "wins": 67,
+              "losses": 67,
+              "pushes": 3,
+              "return_on_bankroll": -0.02790559238225715,
+              "return_on_stake": -0.02036904553449426
+            },
+            "total": {
+              "bets": 149,
+              "wins": 74,
+              "losses": 73,
+              "pushes": 2,
+              "return_on_bankroll": -0.030809108014291514,
+              "return_on_stake": -0.02067725370086678
+            },
+            "moneyline": {
+              "bets": 137,
+              "wins": 67,
+              "losses": 69,
+              "pushes": 1,
+              "return_on_bankroll": -0.14235961406154402,
+              "return_on_stake": -0.10391212705222187
+            },
+            "all": {
+              "bets": 423,
+              "return_on_bankroll": -0.20107431445809265,
+              "return_on_stake": -0.04753529892626302,
+              "max_drawdown": 0.21620262704535176
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.1716809907564448,
+            "p05": -0.4938780113429128,
+            "p25": -0.268119810288793,
+            "median": -0.14490005559852792,
+            "p75": -0.05368551898116805,
+            "p95": 0.05570018638161016,
+            "share_profitable": 0.12576,
+            "share_down_10pct_or_more": 0.61898,
+            "share_down_50pct_or_more": 0.04802,
+            "share_up_10pct_or_more": 0.02684,
+            "median_return_on_stake": -0.09342955157143118,
+            "mean_return_on_stake": -0.11778506155694615,
+            "median_bets": 90.0,
+            "median_max_drawdown": 0.21235999615663753,
+            "p95_max_drawdown": 0.5379204371224491
+          }
+        },
+        "2023": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 114,
+              "wins": 51,
+              "losses": 58,
+              "pushes": 5,
+              "return_on_bankroll": -0.1136150387180471,
+              "return_on_stake": -0.09966231466495357
+            },
+            "total": {
+              "bets": 112,
+              "wins": 65,
+              "losses": 46,
+              "pushes": 1,
+              "return_on_bankroll": 0.13261496957149133,
+              "return_on_stake": 0.11840622283168865
+            },
+            "moneyline": {
+              "bets": 114,
+              "wins": 55,
+              "losses": 59,
+              "pushes": 0,
+              "return_on_bankroll": -0.07592602186014527,
+              "return_on_stake": -0.06660177356153092
+            },
+            "all": {
+              "bets": 340,
+              "return_on_bankroll": -0.056926091006700985,
+              "return_on_stake": -0.01674296794314736,
+              "max_drawdown": 0.15819776834258004
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": 0.04813984215647919,
+            "p05": -0.1388335171385498,
+            "p25": -0.03026246790152895,
+            "median": 0.0182926568463041,
+            "p75": 0.10003232304651682,
+            "p95": 0.33303647237582934,
+            "share_profitable": 0.59072,
+            "share_down_10pct_or_more": 0.08658,
+            "share_down_50pct_or_more": 0.00052,
+            "share_up_10pct_or_more": 0.2501,
+            "median_return_on_stake": 0.016245063592766222,
+            "mean_return_on_stake": 0.015598991205249553,
+            "median_bets": 87.0,
+            "median_max_drawdown": 0.09987767556618532,
+            "p95_max_drawdown": 0.2701403122550969
+          }
+        },
+        "2024": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 105,
+              "wins": 57,
+              "losses": 47,
+              "pushes": 1,
+              "return_on_bankroll": 0.050563932040589024,
+              "return_on_stake": 0.048156125752941925
+            },
+            "total": {
+              "bets": 105,
+              "wins": 56,
+              "losses": 48,
+              "pushes": 1,
+              "return_on_bankroll": 0.027744587305903384,
+              "return_on_stake": 0.02642341648181274
+            },
+            "moneyline": {
+              "bets": 105,
+              "wins": 52,
+              "losses": 53,
+              "pushes": 0,
+              "return_on_bankroll": -0.040041761350580685,
+              "return_on_stake": -0.03813501081007684
+            },
+            "all": {
+              "bets": 315,
+              "return_on_bankroll": 0.03826675799591195,
+              "return_on_stake": 0.012148177141559276,
+              "max_drawdown": 0.09585463560554075
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.10045686796519991,
+            "p05": -0.3641622820736389,
+            "p25": -0.16012796754590045,
+            "median": -0.07056490750730149,
+            "p75": -0.009017864882988919,
+            "p95": 0.07922758850322725,
+            "share_profitable": 0.21254,
+            "share_down_10pct_or_more": 0.40116,
+            "share_down_50pct_or_more": 0.02532,
+            "share_up_10pct_or_more": 0.03436,
+            "median_return_on_stake": -0.06566194420108823,
+            "mean_return_on_stake": -0.08996432041369298,
+            "median_bets": 79.0,
+            "median_max_drawdown": 0.1309091349863794,
+            "p95_max_drawdown": 0.4179846417906
+          }
+        },
+        "2025": {
+          "games": 272,
+          "baseline": {
+            "spread": {
+              "bets": 122,
+              "wins": 65,
+              "losses": 57,
+              "pushes": 0,
+              "return_on_bankroll": 0.017279808784533706,
+              "return_on_stake": 0.014163777692240738
+            },
+            "total": {
+              "bets": 129,
+              "wins": 60,
+              "losses": 69,
+              "pushes": 0,
+              "return_on_bankroll": -0.14665540785886272,
+              "return_on_stake": -0.11368636268128891
+            },
+            "moneyline": {
+              "bets": 122,
+              "wins": 71,
+              "losses": 51,
+              "pushes": 0,
+              "return_on_bankroll": -0.06661738973473996,
+              "return_on_stake": -0.05460441781536061
+            },
+            "all": {
+              "bets": 373,
+              "return_on_bankroll": -0.1959929888090689,
+              "return_on_stake": -0.05254503721422759,
+              "max_drawdown": 0.2560254061722038
+            }
+          },
+          "strategies": {
+            "draws": 50000,
+            "mean": -0.08362547320917671,
+            "p05": -0.3830375118206851,
+            "p25": -0.1567970882857164,
+            "median": -0.05823801283145802,
+            "p75": 0.016552883452999156,
+            "p95": 0.13766649215652219,
+            "share_profitable": 0.30274,
+            "share_down_10pct_or_more": 0.37616,
+            "share_down_50pct_or_more": 0.02794,
+            "share_up_10pct_or_more": 0.08164,
+            "median_return_on_stake": -0.05117489596194377,
+            "mean_return_on_stake": -0.048543101745937726,
+            "median_bets": 85.0,
+            "median_max_drawdown": 0.17049102277625777,
+            "p95_max_drawdown": 0.4994612161753605
+          }
+        }
+      },
+      "pooled_baseline": {
+        "spread": {
+          "bets": 734,
+          "wins": 375,
+          "losses": 344,
+          "pushes": 15,
+          "return_on_bankroll": 0.03689457340285159,
+          "return_on_stake": 0.005026508637990684
+        },
+        "total": {
+          "bets": 748,
+          "wins": 394,
+          "losses": 347,
+          "pushes": 7,
+          "return_on_bankroll": 0.1629591411611563,
+          "return_on_stake": 0.021785981438657277
+        },
+        "moneyline": {
+          "bets": 734,
+          "wins": 387,
+          "losses": 346,
+          "pushes": 1,
+          "return_on_bankroll": -0.22510213524631018,
+          "return_on_stake": -0.030667865837371987
+        },
+        "all": {
+          "bets": 2216,
+          "return_on_bankroll": -0.025248420682302042,
+          "return_on_stake": -0.0011393691643638215,
+          "max_drawdown": 0.34953641504736377
+        }
+      },
+      "pooled_baseline_return_on_stake_interval": [
+        -0.04945697315838879,
+        0.04694406996712495
+      ],
+      "long_run": {
+        "draws": 250000,
+        "mean": 0.015373313501997214,
+        "p05": -0.30554585127324846,
+        "p25": -0.08630468982422926,
+        "median": 0.005918736067239361,
+        "p75": 0.10472560681022308,
+        "p95": 0.3630966358610348,
+        "share_profitable": 0.51964,
+        "share_down_10pct_or_more": 0.22548,
+        "share_down_50pct_or_more": 0.013664,
+        "share_up_10pct_or_more": 0.258332,
+        "median_return_on_stake": 0.006326945610927937,
+        "mean_return_on_stake": 0.01025847460729465,
+        "median_bets": 70.0,
+        "median_max_drawdown": 0.1149923867727316,
+        "p95_max_drawdown": 0.39895335097379175
+      },
+      "long_run_baseline": {
+        "draws": 100000,
+        "mean": -0.0037394445963346585,
+        "p05": -0.3388019357117477,
+        "p25": -0.14190011882081974,
+        "median": -0.004515357130619291,
+        "p75": 0.13379688165124298,
+        "p95": 0.334316665654103,
+        "share_profitable": 0.49188,
+        "share_down_10pct_or_more": 0.31989,
+        "share_down_50pct_or_more": 0.0075,
+        "share_up_10pct_or_more": 0.30427,
+        "median_return_on_stake": -0.0015157741544885453,
+        "mean_return_on_stake": -0.0012374166663318004,
+        "median_bets": 295.0,
+        "median_max_drawdown": 0.16292194980121794,
+        "p95_max_drawdown": 0.3899515383971719
+      },
+      "roster_view": {},
+      "thresholds": {
+        "spread": 1.6352878091299212,
+        "total": 1.707746895851031,
+        "spread_max": 3.88560641348492,
+        "total_max": 4.039854826757827
+      }
+    }
+  }
+}

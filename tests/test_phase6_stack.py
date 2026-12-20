@@ -25,6 +25,11 @@ from fantasy_football.phase6_sweep import (
     unit_profit,
     unit_record,
 )
+from fantasy_football.phase6_sweep_checks import (
+    record,
+    spread_variants,
+    total_variants,
+)
 
 
 def _player(
@@ -295,3 +300,39 @@ def test_decision_tests_only_the_best_development_units() -> None:
     assert decision["best_holdout_unit"] == "a:spread"
     assert decision["positive_in_both"] == 3
     assert 0.0 <= decision["best_of_all_p_value"] < 0.05
+
+
+def test_spread_checks_separate_the_bet_from_a_lean_to_favorites() -> None:
+    unit = Unit("absences", "filter", "spread", np.array([1.0, -1.0, 0.0, 1.0]), 1.0)
+    spread_line = np.array([3.0, 3.0, -2.5, -1.0])  # positive when home is favored
+
+    sides = spread_variants(unit, spread_line)
+
+    assert sides["bets on the favorite"].tolist() == [1.0, 0.0, 0.0, 0.0]
+    assert sides["bets on the underdog"].tolist() == [0.0, -1.0, 0.0, 1.0]
+    assert sides["favorite on the same games"].tolist() == [1.0, 1.0, 0.0, -1.0]
+    assert sides["favorite on every game"].tolist() == [1.0, 1.0, -1.0, -1.0]
+
+
+def test_total_checks_separate_the_bet_from_a_lean_to_unders() -> None:
+    unit = Unit("fade", "contrarian", "total", np.array([1.0, -1.0, 0.0]), 1.0)
+
+    sides = total_variants(unit)
+
+    assert sides["bets on the under"].tolist() == [0.0, -1.0, 0.0]
+    assert sides["bets on the over"].tolist() == [1.0, 0.0, 0.0]
+    assert sides["under on every game"].tolist() == [-1.0, -1.0, -1.0]
+    assert sides["under on games not bet"].tolist() == [0.0, 0.0, -1.0]
+
+
+def test_check_record_counts_only_placed_bets() -> None:
+    profit = np.array([1.0, -1.0, 0.5, 9.0])
+    placed = np.array([True, True, True, False])
+
+    facts = record(profit, placed)
+
+    assert (facts["bets"], facts["wins"], facts["losses"]) == (3, 2, 1)
+    assert facts["return_on_stake"] == pytest.approx(0.5 / 3)
+    assert facts["standard_error"] == pytest.approx(
+        np.std([1.0, -1.0, 0.5], ddof=1) / 3**0.5
+    )

@@ -71,6 +71,22 @@ Diagnosis: the weekly model beats a recency average for players (2026 MAE 3.68 a
 
 Amendments after the lock, both made after provisional 2026 results were seen: stakes are limited to the bankroll that remains, and moneyline winners in the no-edge benchmark follow vig-free closing prices. Neither changes a bet or the 2026 baseline.
 
+## Phase 6 follow-up (negative result): stacked game learners and adjacent strategies
+
+Plan: `experiments/phase6/plan_v2_adjacent.json` (two notes recorded after the lock). Results: `experiments/phase6/RESULTS_ADJACENT.md`. Run: `python -m fantasy_football.phase6_sweep_runner`, then `python -m fantasy_football.phase6_sweep_checks`.
+
+Question: whether any learner or rule built on the weekly projections, game-day absences, and preseason injury probabilities finds bets that beat the closing line, after summed projections did not.
+
+Method: per team and game, 23 values (ranked active projections by position, projected points inactive, injury risk, team form). Stacked learners (ridge, two boosting settings, Extra Trees, a blend, a rescaled ridge) predict team score from both teams' blocks. Line-aware learners see the blocks plus the closing lines and predict the line's error or cover and over. Rules: fade, agreement, favorites only, against or with the more injured team, and underdog moneylines from two classifiers and two forecasts. Every learner is refit before each week on earlier games; settings were fixed in the plan. 22 strategies gave 55 strategy-market pairs at one-unit flat stakes and closing prices, each betting when its gap to the line reached its own 2021-2024 median. The plan fixed the rule before any of them was scored: the three eligible blind pairs with the best 2021-2024 return on stake are tested on 2025-2026 (481 games) against 20,000 no-edge replays at p < 0.05 / 3.
+
+Results: the three selected pairs returned -1.8% (against the more injured team, moneyline; +6.8% in development), -5.5% (stacked Extra Trees, spread; +5.4%), and -4.6% (line-miss boosting, total; +4.7%) on stake held out, with p-values 0.374, 0.573, and 0.478. No evidence of an edge. Of 52 eligible pairs, 16 made money in development, 7 held out, 4 in both. The best held-out pair (boosting upset classifier, +9.9% on 71 bets) is beaten by the best of 52 no-edge pairs 77% of the time. No strategy's pooled held-out interval lies above zero.
+
+Accuracy: held-out margin error 9.57 points for the closing spread, 10.28 for summed projections, 9.94 for the stacked ridge; no learner beat the spread in either period, and the stacked ridge's weight beside the spread is -0.01 (SE 0.21). The line-miss ridge moves the spread by 0.46 points and matches it (9.58).
+
+Monte Carlo for 2026 on the two learners the plan selected (250,000 plans each, ten refits): stacked Extra Trees, median plan -17.1% of bankroll, 9.9% profitable; line-miss boosting, median -1.1%, 41.6% profitable, against -2.6% and 37.8% with no edge. Pooled 2021-2026 baselines: -3.5% on stake (95% interval -8.8% to +2.0%) and -0.1% (-4.9% to +4.7%).
+
+Leads, not selected by the rule and checked only after the held-out results were seen: betting against the stacked ridge's totals returned +3.4% in development and +9.3% held out (interval -2.9% to +21.3%; unadjusted p 0.017 among 39 blind pairs), and held in 2025-2026 when blanket unders lost; the spread against the team with more projected points inactive returned +3.8% and +2.9% (interval -8.7% to +14.4%) and is not a lean to favorites. Both pooled returns are within about one and a half standard errors of zero.
+
 ## Environment notes
 
 - Hash chains recorded before the consolidation assume LF line endings. `.gitattributes` now normalizes text to LF; on a checkout with `core.autocrlf=true` earlier digests will not match the working files.

@@ -79,6 +79,11 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--resamples", type=int, default=10_000)
     parser.add_argument("--null-draws", type=int, default=20_000)
     parser.add_argument("--skip-monte-carlo", action="store_true")
+    parser.add_argument(
+        "--redraw",
+        action="store_true",
+        help="redraw figures 07-09 from the saved tables without refitting",
+    )
     return parser
 
 
@@ -185,6 +190,78 @@ def monte_carlo_for(
     return summary, inputs
 
 
+def draw_figures(
+    unit_table: pd.DataFrame,
+    pooled: pd.DataFrame,
+    accuracy: pd.DataFrame,
+    decision: dict,
+    evaluation: dict,
+    spans: tuple[str, str],
+    figures: Path,
+) -> float:
+    """Draw the three sweep figures and return the average no-edge return."""
+    note = (
+        f"Learners refit before every week; closing lines from nflverse. Held out: "
+        f"{evaluation['holdout_games']} games through {evaluation['last_game']}. "
+        f"Past results do not predict future returns."
+    )
+    held = pooled[pooled["group"] == "holdout"]
+    wide = unit_table.pivot(index="unit", columns="group", values="return_on_stake")
+    bets = unit_table.pivot(index="unit", columns="group", values="bets")
+    facts = unit_table[unit_table["group"] == "holdout"].set_index("unit")
+    eligible = (bets["development"] >= MINIMUM_DEVELOPMENT_BETS) & (
+        bets["holdout"] >= MINIMUM_HOLDOUT_BETS
+    )
+    scatter = pd.DataFrame(
+        {
+            "unit": wide.index,
+            "development": wide["development"].to_numpy(),
+            "holdout": wide["holdout"].to_numpy(),
+            "blind": facts.loc[wide.index, "blind"].to_numpy(),
+            "label": [
+                f"{STRATEGY_LABELS[facts.loc[name, 'strategy']]}, "
+                f"{facts.loc[name, 'market']}"
+                for name in wide.index
+            ],
+        }
+    )[eligible.loc[wide.index].to_numpy()]
+    settled = facts[facts["bets"] > 0]
+    no_edge = float(np.average(settled["no_edge_mean"], weights=settled["bets"]))
+    strategy_holdout(held, no_edge, spans[1], note, figures / "07_adjacent_holdout.png")
+    development_versus_holdout(
+        scatter, decision, spans, note, figures / "08_development_vs_holdout.png"
+    )
+    learner_accuracy(
+        accuracy[accuracy["group"].isin(["development", "holdout"])],
+        spans,
+        note,
+        figures / "09_learner_accuracy.png",
+    )
+    return no_edge
+
+
+def redraw(artifacts: Path, figures: Path) -> None:
+    """Redraw the sweep figures from the saved tables and refresh the summary."""
+    summary = json.loads((artifacts / "adjacent_summary.json").read_text("utf-8"))
+    evaluation = summary["evaluation"]
+    spans = (
+        f"{DEVELOPMENT_SEASONS[0]}\u2013{DEVELOPMENT_SEASONS[1]}",
+        f"{DEVELOPMENT_SEASONS[1] + 1}\u2013{evaluation['season']}",
+    )
+    summary["no_edge_average_return_on_stake"] = draw_figures(
+        pd.read_csv(artifacts / "adjacent_units.csv"),
+        pd.read_csv(artifacts / "adjacent_strategies.csv"),
+        pd.read_csv(artifacts / "adjacent_accuracy.csv"),
+        summary["decision"],
+        evaluation,
+        spans,
+        figures,
+    )
+    (artifacts / "adjacent_summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+
+
 def main() -> None:
     """Fit every learner, score every strategy, and write tables and figures."""
     arguments = _parser().parse_args()
@@ -194,6 +271,9 @@ def main() -> None:
     output = root / "experiments" / "phase6"
     artifacts = output / "artifacts"
     figures = output / "figures"
+    if arguments.redraw:
+        redraw(artifacts, figures)
+        return
     rng = np.random.default_rng(SWEEP_SEED)
 
     table = build_weekly_table(root, season)
@@ -271,42 +351,8 @@ def main() -> None:
         "units": len(units),
         "null_error_pool_games": len(errors),
     }
-    note = (
-        f"Weekly-refit learners on player projections, absences, and injury risk; "
-        f"closing lines from nflverse. Held out: {evaluation['holdout_games']} games "
-        f"through {evaluation['last_game']}. Past results do not predict future returns."
-    )
-    held = pooled[pooled["group"] == "holdout"]
-    wide = unit_table.pivot(index="unit", columns="group", values="return_on_stake")
-    bets = unit_table.pivot(index="unit", columns="group", values="bets")
-    facts = unit_table[unit_table["group"] == "holdout"].set_index("unit")
-    eligible = (bets["development"] >= MINIMUM_DEVELOPMENT_BETS) & (
-        bets["holdout"] >= MINIMUM_HOLDOUT_BETS
-    )
-    scatter = pd.DataFrame(
-        {
-            "unit": wide.index,
-            "development": wide["development"].to_numpy(),
-            "holdout": wide["holdout"].to_numpy(),
-            "blind": facts.loc[wide.index, "blind"].to_numpy(),
-            "label": [
-                f"{STRATEGY_LABELS[facts.loc[name, 'strategy']]}, "
-                f"{facts.loc[name, 'market']}"
-                for name in wide.index
-            ],
-        }
-    )[eligible.loc[wide.index].to_numpy()]
-    held_units = unit_table[unit_table["group"] == "holdout"]
-    no_edge = float(np.average(held_units["no_edge_mean"], weights=held_units["bets"]))
-    strategy_holdout(held, no_edge, spans[1], note, figures / "07_adjacent_holdout.png")
-    development_versus_holdout(
-        scatter, decision, spans, note, figures / "08_development_vs_holdout.png"
-    )
-    learner_accuracy(
-        accuracy[accuracy["group"].isin(["development", "holdout"])],
-        spans,
-        note,
-        figures / "09_learner_accuracy.png",
+    no_edge = draw_figures(
+        unit_table, pooled, accuracy, decision, evaluation, spans, figures
     )
 
     chosen = {}

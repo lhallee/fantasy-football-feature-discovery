@@ -84,5 +84,21 @@
     "sum_ols_2021_2026": "Pooled baseline return on stake -4.0% (spread), -9.3% (total), -8.0% (moneyline); by season in experiments/phase6/RESULTS.md",
     "sum_ols_information": "Regression of the final margin on the closing spread and the sum_ols margin over 1,568 games: spread 1.06 (SE 0.07), model 0.01 (SE 0.13)",
     "not_predeclared_hint": "At total gaps of 3.5 points or more the side opposite sum_ols won 247 of 455 decided bets in 2021-2026"
-  }
+  },
+  "notes_after_lock": [
+    {
+      "note": 1,
+      "recorded_utc": "2026-12-20T07:10:00+00:00",
+      "seen_before_note": "All development and held-out results of the locked plan.",
+      "what": "The average no-edge return on stake drawn on Figure 07 and stored in adjacent_summary.json is weighted over pairs that placed held-out bets. The first run averaged over all pairs, and one pair (cover_logit:total) placed no held-out bets, which made the average undefined.",
+      "scope": "A display value only. No unit, threshold, test, p-value, or decision changes; the unit table of the rerun is identical to the first run."
+    },
+    {
+      "note": 2,
+      "recorded_utc": "2026-12-20T07:10:00+00:00",
+      "seen_before_note": "All development and held-out results of the locked plan.",
+      "what": "Post hoc checks of two pairs the rule did not select (fade_stack_ridge:total and absences_against:spread): bets split by side, and blanket under, over, and favorite bets on the same games (fantasy_football/phase6_sweep_checks.py, artifacts/adjacent_posthoc_checks.csv). The per-season pooled return without 2021 for the two Monte Carlo learners is reported for the same reason.",
+      "scope": "Descriptive only. Chosen after the held-out results were seen, so nothing here is evidence under the decision rule."
+    }
+  ]
 }

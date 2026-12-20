@@ -20,6 +20,7 @@ from matplotlib import font_manager
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.patches import FancyBboxPatch, Patch
+from matplotlib.ticker import MultipleLocator
 
 INK = "#191919"
 MUTED = "#666666"
@@ -276,15 +277,31 @@ def return_distribution(
     _reference(axis, realized["median"], f"Median {_percent(realized['median'])}", True)
     top = frequency.max()
     axis.set_ylim(0, top * 1.22)
-    axis.annotate(
-        f"Baseline plan {_percent(baseline)}",
-        xy=(baseline, 0),
-        xytext=(baseline, top * 1.12),
-        ha="center",
-        fontsize=9,
-        color=INK,
-        arrowprops={"arrowstyle": "-", "color": INK, "linewidth": 1.5},
-    )
+    label = f"Baseline plan {_percent(baseline)}"
+    if abs(baseline - realized["median"]) < 0.12 * (high - low):
+        # The two markers sit together, so the label moves clear of the median line.
+        after = baseline >= realized["median"]
+        axis.plot([baseline, baseline], [0, top * 1.14], color=INK, linewidth=1.5)
+        axis.annotate(
+            label,
+            xy=(baseline, top * 1.12),
+            xytext=(6 if after else -6, 0),
+            textcoords="offset points",
+            ha="left" if after else "right",
+            va="center",
+            fontsize=9,
+            color=INK,
+        )
+    else:
+        axis.annotate(
+            label,
+            xy=(baseline, 0),
+            xytext=(baseline, top * 1.12),
+            ha="center",
+            fontsize=9,
+            color=INK,
+            arrowprops={"arrowstyle": "-", "color": INK, "linewidth": 1.5},
+        )
     axis.legend(
         handles=[
             Patch(color=RED, label=f"Lost money: {100 * (1 - share):.0f}% of plans"),
@@ -666,34 +683,30 @@ def strategy_holdout(
             ha="left",
             annotation_clip=False,
         )
-    _reference(axis, 0.0, "Break-even", vertical=True)
-    axis.axvline(no_edge, color=GRAY_DARK, linewidth=1.5, dashes=(2, 3), zorder=2)
-    axis.annotate(
-        f"No-edge average {_percent(no_edge)}",
-        xy=(no_edge, 0.0),
-        xycoords=("data", "axes fraction"),
-        xytext=(-6, 4),
-        textcoords="offset points",
-        ha="right",
-        va="bottom",
-        fontsize=9,
-        color=MUTED,
-    )
+    axis.axvline(0.0, color=MUTED, linewidth=1.5, dashes=(6, 4), zorder=2)
+    axis.axvline(no_edge, color=GRAY_DARK, linewidth=1.5, dashes=(1, 2), zorder=2)
     handles = [
         plt.Line2D([], [], marker="o", linestyle="", color=BLUE_DARK, markersize=7),
         plt.Line2D([], [], marker="o", linestyle="", color=GRAY_DARK, markersize=7),
+        plt.Line2D([], [], color=MUTED, linewidth=1.5, dashes=(6, 4)),
+        plt.Line2D([], [], color=GRAY_DARK, linewidth=1.5, dashes=(1, 2)),
     ]
     figure.legend(
         handles,
-        ["New strategy", "Built on the original signal, whose results were known"],
+        [
+            "New strategy",
+            "Built on the original signal, whose results were known",
+            "Break-even",
+            f"Betting with no edge ({_percent(no_edge)})",
+        ],
         loc="upper left",
         bbox_to_anchor=(0.037, 1.0 - 0.86 / height),
-        ncols=2,
+        ncols=4,
         frameon=False,
         fontsize=9.5,
         labelcolor=MUTED,
         handletextpad=0.3,
-        columnspacing=1.8,
+        columnspacing=1.5,
     )
     _percent_axis(axis, "x")
     return _save(figure, path)
@@ -718,7 +731,7 @@ def development_versus_holdout(
         f"{both} of those also did in {spans[1]}."
     )
     figure, (axis,) = _figure(title, subtitle, note)
-    figure.subplots_adjust(top=0.74)
+    figure.subplots_adjust(top=0.74, right=0.76)
     axis.grid(axis="x", color=GRID, linewidth=1.0)
     for blind, color in ((False, GRAY_DARK), (True, BLUE)):
         part = units[units["blind"] == blind]
@@ -734,27 +747,42 @@ def development_versus_holdout(
             zorder=3 + blind,
         )
     names = {test["unit"] for test in selected}
-    chosen = units[units["unit"].isin(names)].sort_values("holdout", ascending=False)
-    offsets = [(10, 12), (10, -14), (-10, -14)]
-    for (_, row), offset in zip(chosen.iterrows(), offsets):
-        axis.plot(
-            row["development"],
-            row["holdout"],
-            "o",
-            markersize=11,
-            color=ORANGE,
-            markeredgecolor=SURFACE,
-            markeredgewidth=2,
-            zorder=6,
-        )
+    chosen = units[units["unit"].isin(names)]
+    chosen = chosen.sort_values("development", ascending=False)
+    axis.plot(
+        chosen["development"],
+        chosen["holdout"],
+        "o",
+        markersize=11,
+        color=ORANGE,
+        markeredgecolor=SURFACE,
+        markeredgewidth=2,
+        zorder=6,
+    )
+    low, high = axis.get_ylim()
+    level = high
+    for _, row in chosen.iterrows():
+        level = min(row["holdout"], level - 0.16 * (high - low))
+        strategy, _, market = row["label"].rpartition(", ")
         axis.annotate(
-            row["label"],
+            f"{strategy},\n{market}: {_percent(row['holdout'])}",
             xy=(row["development"], row["holdout"]),
-            xytext=offset,
-            textcoords="offset points",
+            xytext=(1.02, level),
+            textcoords=("axes fraction", "data"),
             fontsize=9.5,
-            ha="left" if offset[0] > 0 else "right",
+            ha="left",
             va="center",
+            linespacing=1.25,
+            arrowprops={
+                "arrowstyle": "-",
+                "color": MUTED,
+                "linewidth": 0.8,
+                "shrinkA": 3,
+                "shrinkB": 7,
+                "connectionstyle": "angle,angleA=0,angleB=90,rad=0",
+            },
+            annotation_clip=False,
+            zorder=5,
         )
     axis.axhline(0.0, color=MUTED, linewidth=1.5, dashes=(6, 4), zorder=2)
     axis.axvline(0.0, color=MUTED, linewidth=1.5, dashes=(6, 4), zorder=2)
@@ -781,6 +809,8 @@ def development_versus_holdout(
         handletextpad=0.3,
         columnspacing=1.6,
     )
+    axis.xaxis.set_major_locator(MultipleLocator(0.05))
+    axis.yaxis.set_major_locator(MultipleLocator(0.05))
     _percent_axis(axis, "x")
     _percent_axis(axis, "y")
     axis.set_xlabel(f"{spans[0]} return on stake (used to choose)", fontsize=9.5)
@@ -798,7 +828,7 @@ def learner_accuracy(
     wide = frame.pivot(index="label", columns="group", values="excess")
     wide = wide.sort_values("holdout", ascending=False)
     better = int((wide["holdout"] < 0).sum())
-    title = "Every learner missed the final margin by more than the closing spread"
+    title = "No learner predicted the final margin better than the closing spread"
     if better:
         title = (
             f"{better} of {len(wide)} learners beat the closing spread on the margin"
@@ -838,17 +868,18 @@ def learner_accuracy(
             ha="left",
             annotation_clip=False,
         )
-    _reference(axis, 0.0, "Closing spread", vertical=True)
+    axis.axvline(0.0, color=MUTED, linewidth=1.5, dashes=(6, 4), zorder=2)
     handles = [
         plt.Line2D([], [], marker="o", linestyle="", color=color, markersize=7)
         for color in (GRAY_DARK, BLUE)
     ]
+    handles.append(plt.Line2D([], [], color=MUTED, linewidth=1.5, dashes=(6, 4)))
     figure.legend(
         handles,
-        [spans[0], f"{spans[1]} (value at right)"],
+        [spans[0], f"{spans[1]} (value at right)", "Closing spread"],
         loc="upper left",
         bbox_to_anchor=(0.037, 1.0 - 0.86 / height),
-        ncols=2,
+        ncols=3,
         frameon=False,
         fontsize=9.5,
         labelcolor=MUTED,

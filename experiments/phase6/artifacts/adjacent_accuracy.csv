@@ -1,0 +1,49 @@
+strategy,label,family,group,games,model_margin_mae,line_margin_mae,model_total_mae,line_total_mae,margin_gap_sd,margin_error_slope_on_gap,model_weight_beside_spread,model_weight_se
+sum_ols,Summed projections (original),reference,development,1087,10.4247,9.7594,10.6702,10.2879,4.4787,-0.0476,0.0237,0.1550
+sum_ols,Summed projections (original),reference,2025,272,10.3646,9.7224,10.9411,10.3934,4.4257,-0.1755,-0.0621,0.3372
+sum_ols,Summed projections (original),reference,2026,209,10.1706,9.3732,11.2714,10.5766,4.4156,-0.1315,0.1148,0.3665
+sum_ols,Summed projections (original),reference,holdout,481,10.2803,9.5707,11.0846,10.4730,4.4239,-0.1565,0.0331,0.2469
+cover_boost,"Cover classifier, boosting",line_aware,development,1087,10.2475,9.7594,10.6453,10.2879,3.8763,0.0027,0.0190,0.0999
+cover_boost,"Cover classifier, boosting",line_aware,2025,272,10.1099,9.7224,10.8137,10.3934,2.5169,-0.6713,-0.6619,0.2963
+cover_boost,"Cover classifier, boosting",line_aware,2026,209,9.6364,9.3732,10.7142,10.5766,2.2878,0.1884,0.1282,0.3643
+cover_boost,"Cover classifier, boosting",line_aware,holdout,481,9.9042,9.5707,10.7705,10.4730,2.4381,-0.3342,-0.3184,0.2268
+cover_logit,"Cover classifier, logistic",line_aware,development,1087,9.8014,9.7594,10.3199,10.2879,0.5221,-0.9030,-0.7209,0.7529
+cover_logit,"Cover classifier, logistic",line_aware,2025,272,9.7275,9.7224,10.4244,10.3934,0.1625,-10.2930,-10.4358,4.5660
+cover_logit,"Cover classifier, logistic",line_aware,2026,209,9.3768,9.3732,10.6146,10.5766,0.1858,-2.4863,-6.1295,4.4912
+cover_logit,"Cover classifier, logistic",line_aware,holdout,481,9.5751,9.5707,10.5070,10.4730,0.1784,-5.6595,-7.0732,3.1071
+miss_boost,Line-miss boosting,line_aware,development,1087,9.9937,9.7594,10.4296,10.2879,2.9273,0.1043,0.1126,0.1319
+miss_boost,Line-miss boosting,line_aware,2025,272,9.8497,9.7224,10.6775,10.3934,1.9061,0.0006,-0.2509,0.3964
+miss_boost,Line-miss boosting,line_aware,2026,209,9.4593,9.3732,10.4983,10.5766,1.8228,0.1474,0.0528,0.4685
+miss_boost,Line-miss boosting,line_aware,holdout,481,9.6801,9.5707,10.5996,10.4730,1.9351,0.0520,-0.0485,0.2913
+miss_ridge,Line-miss ridge,line_aware,development,1087,9.7681,9.7594,10.3500,10.2879,0.5744,0.0010,0.3335,0.6721
+miss_ridge,Line-miss ridge,line_aware,2025,272,9.7295,9.7224,10.3899,10.3934,0.4450,-0.1024,-1.9894,1.7479
+miss_ridge,Line-miss ridge,line_aware,2026,209,9.3832,9.3732,10.5630,10.5766,0.4560,-0.2807,-0.5218,1.9406
+miss_ridge,Line-miss ridge,line_aware,holdout,481,9.5790,9.5707,10.4651,10.4730,0.4551,-0.1693,-1.1229,1.2793
+stack_boost_deep,"Stacked boosting, deep",stack,development,1087,10.3489,9.7594,10.7849,10.2879,3.9712,-0.0170,0.0324,0.1034
+stack_boost_deep,"Stacked boosting, deep",stack,2025,272,10.3435,9.7224,11.0755,10.3934,3.3717,-0.5061,-0.4642,0.2404
+stack_boost_deep,"Stacked boosting, deep",stack,2026,209,9.6009,9.3732,11.1796,10.5766,3.2930,0.2068,0.2873,0.2629
+stack_boost_deep,"Stacked boosting, deep",stack,holdout,481,10.0209,9.5707,11.1207,10.4730,3.3397,-0.2017,-0.1232,0.1776
+stack_boost_shallow,"Stacked boosting, shallow",stack,development,1087,10.1734,9.7594,10.6589,10.2879,3.5281,0.0219,0.1336,0.1276
+stack_boost_shallow,"Stacked boosting, shallow",stack,2025,272,10.2013,9.7224,10.9463,10.3934,3.1801,-0.4652,-0.4248,0.2786
+stack_boost_shallow,"Stacked boosting, shallow",stack,2026,209,9.6354,9.3732,11.2183,10.5766,3.0897,0.2121,0.3774,0.2975
+stack_boost_shallow,"Stacked boosting, shallow",stack,holdout,481,9.9554,9.5707,11.0645,10.4730,3.1448,-0.1757,-0.0487,0.2033
+stack_ridge,Stacked ridge,stack,development,1087,10.1301,9.7594,10.6788,10.2879,3.3248,-0.0166,0.0817,0.1394
+stack_ridge,Stacked ridge,stack,2025,272,10.1185,9.7224,10.8519,10.3934,3.0070,-0.2862,-0.1770,0.2920
+stack_ridge,Stacked ridge,stack,2026,209,9.7164,9.3732,11.1830,10.5766,3.0648,0.0428,0.1553,0.2918
+stack_ridge,Stacked ridge,stack,holdout,481,9.9438,9.5707,10.9958,10.4730,3.0333,-0.1399,-0.0093,0.2059
+stack_trees,Stacked extra trees,stack,development,1087,10.1237,9.7594,10.5635,10.2879,3.3709,-0.0094,0.1407,0.1633
+stack_trees,Stacked extra trees,stack,2025,272,10.2974,9.7224,10.7283,10.3934,3.3645,-0.5228,-0.7163,0.3088
+stack_trees,Stacked extra trees,stack,2026,209,9.6705,9.3732,11.3268,10.5766,3.1170,0.0144,0.2686,0.3329
+stack_trees,Stacked extra trees,stack,holdout,481,10.0250,9.5707,10.9883,10.4730,3.2648,-0.3110,-0.2493,0.2259
+stack_blend,Stacked blend,stack,development,1087,10.1041,9.7594,10.5928,10.2879,3.1988,-0.0003,0.1428,0.1556
+stack_blend,Stacked blend,stack,2025,272,10.1842,9.7224,10.8219,10.3934,3.0363,-0.4819,-0.4904,0.3132
+stack_blend,Stacked blend,stack,2026,209,9.6276,9.3732,11.2147,10.5766,2.9240,0.1024,0.3026,0.3267
+stack_blend,Stacked blend,stack,holdout,481,9.9424,9.5707,10.9926,10.4730,2.9913,-0.2377,-0.1065,0.2257
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,development,1087,10.1429,9.7594,10.6183,10.2879,3.4799,0.0617,0.0785,0.1168
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,2025,272,10.1371,9.7224,10.8948,10.3934,3.1245,-0.1290,-0.1374,0.2448
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,2026,209,9.7354,9.3732,11.2744,10.5766,3.3763,0.0739,0.1246,0.2468
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,holdout,481,9.9626,9.5707,11.0598,10.4730,3.2407,-0.0359,-0.0023,0.1733
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,development,1087,10.5775,9.7594,10.6881,10.2879,4.7863,0.0001,0.0063,0.0885
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,2025,272,10.4878,9.7224,11.0148,10.3934,4.3925,-0.0579,-0.0260,0.1900
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,2026,209,10.0496,9.3732,11.3162,10.5766,4.5979,-0.0535,0.0605,0.2053
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,holdout,481,10.2974,9.5707,11.1458,10.4730,4.4999,-0.0560,0.0256,0.1384

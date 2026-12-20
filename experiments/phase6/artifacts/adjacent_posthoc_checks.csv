@@ -1,0 +1,111 @@
+unit,variant,group,bets,wins,losses,return_on_stake,standard_error
+fade_stack_ridge:total,all bets,development,544,289,250,0.03380,0.04110
+fade_stack_ridge:total,all bets,2025,125,71,54,0.08532,0.08504
+fade_stack_ridge:total,all bets,2026,101,58,43,0.10174,0.09492
+fade_stack_ridge:total,all bets,holdout,226,129,97,0.09266,0.06320
+fade_stack_ridge:total,all bets,all,770,418,347,0.05107,0.03445
+fade_stack_ridge:total,bets on the under,development,401,226,172,0.09550,0.04766
+fade_stack_ridge:total,bets on the under,2025,79,42,37,0.01700,0.10814
+fade_stack_ridge:total,bets on the under,2026,51,29,22,0.09055,0.13439
+fade_stack_ridge:total,bets on the under,holdout,130,71,59,0.04585,0.08398
+fade_stack_ridge:total,bets on the under,all,531,297,231,0.08335,0.04142
+fade_stack_ridge:total,bets on the over,development,143,63,78,-0.13924,0.07966
+fade_stack_ridge:total,bets on the over,2025,46,29,17,0.20265,0.13732
+fade_stack_ridge:total,bets on the over,2026,50,29,21,0.11315,0.13541
+fade_stack_ridge:total,bets on the over,holdout,96,58,38,0.15603,0.09606
+fade_stack_ridge:total,bets on the over,all,239,121,116,-0.02064,0.06191
+fade_stack_ridge:total,under on every game,development,1087,564,512,0.01009,0.02907
+fade_stack_ridge:total,under on every game,2025,272,130,142,-0.08523,0.05810
+fade_stack_ridge:total,under on every game,2026,209,96,113,-0.12294,0.06600
+fade_stack_ridge:total,under on every game,holdout,481,226,255,-0.10161,0.04358
+fade_stack_ridge:total,under on every game,all,1568,790,767,-0.02418,0.02421
+fade_stack_ridge:total,over on every game,development,1087,512,564,-0.08359,0.02902
+fade_stack_ridge:total,over on every game,2025,272,142,130,-0.00289,0.05797
+fade_stack_ridge:total,over on every game,2026,209,113,96,0.03440,0.06614
+fade_stack_ridge:total,over on every game,holdout,481,255,226,0.01331,0.04356
+fade_stack_ridge:total,over on every game,all,1568,767,790,-0.05386,0.02417
+fade_stack_ridge:total,under on games not bet,development,543,260,277,-0.06649,0.04114
+fade_stack_ridge:total,under on games not bet,2025,147,71,76,-0.07449,0.07928
+fade_stack_ridge:total,under on games not bet,2026,108,46,62,-0.18875,0.09108
+fade_stack_ridge:total,under on games not bet,holdout,255,117,138,-0.12288,0.05980
+fade_stack_ridge:total,under on games not bet,all,798,377,415,-0.08451,0.03389
+fade_sum_ols:total,all bets,development,544,281,257,0.00732,0.04113
+fade_sum_ols:total,all bets,2025,119,67,52,0.07492,0.08722
+fade_sum_ols:total,all bets,2026,111,57,54,-0.01646,0.09132
+fade_sum_ols:total,all bets,holdout,230,124,106,0.03082,0.06301
+fade_sum_ols:total,all bets,all,774,405,363,0.01430,0.03442
+fade_sum_ols:total,bets on the under,development,326,174,149,0.04119,0.05324
+fade_sum_ols:total,bets on the under,2025,54,31,23,0.09818,0.13002
+fade_sum_ols:total,bets on the under,2026,36,16,20,-0.15104,0.16048
+fade_sum_ols:total,bets on the under,holdout,90,47,43,-0.00151,0.10128
+fade_sum_ols:total,bets on the under,all,416,221,192,0.03196,0.04708
+fade_sum_ols:total,bets on the over,development,218,107,108,-0.04334,0.06477
+fade_sum_ols:total,bets on the over,2025,65,36,29,0.05560,0.11847
+fade_sum_ols:total,bets on the over,2026,75,41,34,0.04814,0.11103
+fade_sum_ols:total,bets on the over,holdout,140,77,63,0.05160,0.08072
+fade_sum_ols:total,bets on the over,all,358,184,171,-0.00621,0.05051
+fade_sum_ols:total,under on every game,development,1087,564,512,0.01009,0.02907
+fade_sum_ols:total,under on every game,2025,272,130,142,-0.08523,0.05810
+fade_sum_ols:total,under on every game,2026,209,96,113,-0.12294,0.06600
+fade_sum_ols:total,under on every game,holdout,481,226,255,-0.10161,0.04358
+fade_sum_ols:total,under on every game,all,1568,790,767,-0.02418,0.02421
+fade_sum_ols:total,over on every game,development,1087,512,564,-0.08359,0.02902
+fade_sum_ols:total,over on every game,2025,272,142,130,-0.00289,0.05797
+fade_sum_ols:total,over on every game,2026,209,113,96,0.03440,0.06614
+fade_sum_ols:total,over on every game,holdout,481,255,226,0.01331,0.04356
+fade_sum_ols:total,over on every game,all,1568,767,790,-0.05386,0.02417
+fade_sum_ols:total,under on games not bet,development,543,282,256,0.00816,0.04109
+fade_sum_ols:total,under on games not bet,2025,153,70,83,-0.12340,0.07745
+fade_sum_ols:total,under on games not bet,2026,98,46,52,-0.10329,0.09684
+fade_sum_ols:total,under on games not bet,holdout,251,116,135,-0.11554,0.06037
+fade_sum_ols:total,under on games not bet,all,794,398,391,-0.03094,0.03401
+absences_against:spread,all bets,development,541,281,242,0.03767,0.04083
+absences_against:spread,all bets,2025,131,70,61,0.01729,0.08335
+absences_against:spread,all bets,2026,104,55,45,0.04458,0.09152
+absences_against:spread,all bets,holdout,235,125,106,0.02937,0.06151
+absences_against:spread,all bets,all,776,406,348,0.03516,0.03400
+absences_against:spread,bets on the favorite,development,285,151,125,0.05440,0.05617
+absences_against:spread,bets on the favorite,2025,76,39,37,-0.02374,0.10987
+absences_against:spread,bets on the favorite,2026,55,30,21,0.10572,0.12230
+absences_against:spread,bets on the favorite,holdout,131,69,58,0.03062,0.08173
+absences_against:spread,bets on the favorite,all,416,220,183,0.04691,0.04625
+absences_against:spread,bets on the underdog,development,256,130,117,0.01904,0.05956
+absences_against:spread,bets on the underdog,2025,55,31,24,0.07399,0.12871
+absences_against:spread,bets on the underdog,2026,49,25,24,-0.02404,0.13811
+absences_against:spread,bets on the underdog,holdout,104,56,48,0.02780,0.09383
+absences_against:spread,bets on the underdog,all,360,186,165,0.02157,0.05021
+absences_against:spread,favorite on every game,development,1087,523,532,-0.04176,0.02888
+absences_against:spread,favorite on every game,2025,272,131,140,-0.07828,0.05779
+absences_against:spread,favorite on every game,2026,209,105,97,-0.01094,0.06482
+absences_against:spread,favorite on every game,holdout,481,236,237,-0.04902,0.04312
+absences_against:spread,favorite on every game,all,1568,759,769,-0.04399,0.02399
+absences_against:spread,favorite on the same games,development,541,268,255,-0.00961,0.04090
+absences_against:spread,favorite on the same games,2025,131,63,68,-0.08459,0.08346
+absences_against:spread,favorite on the same games,2026,104,54,46,0.02529,0.09157
+absences_against:spread,favorite on the same games,holdout,235,117,114,-0.03596,0.06167
+absences_against:spread,favorite on the same games,all,776,385,369,-0.01759,0.03407
+absences_against:moneyline,all bets,development,541,310,231,0.06820,0.04673
+absences_against:moneyline,all bets,2025,131,72,58,-0.03419,0.08725
+absences_against:moneyline,all bets,2026,104,57,46,0.00229,0.10305
+absences_against:moneyline,all bets,holdout,235,129,104,-0.01805,0.06654
+absences_against:moneyline,all bets,all,776,439,335,0.04208,0.03831
+absences_against:moneyline,bets on the favorite,development,285,207,78,0.04690,0.03957
+absences_against:moneyline,bets on the favorite,2025,76,52,23,-0.03195,0.07738
+absences_against:moneyline,bets on the favorite,2026,55,40,15,0.03742,0.08892
+absences_against:moneyline,bets on the favorite,holdout,131,92,38,-0.00282,0.05824
+absences_against:moneyline,bets on the favorite,all,416,299,116,0.03124,0.03271
+absences_against:moneyline,bets on the underdog,development,256,103,153,0.09191,0.08847
+absences_against:moneyline,bets on the underdog,2025,55,20,35,-0.03730,0.17932
+absences_against:moneyline,bets on the underdog,2026,49,17,31,-0.03714,0.19575
+absences_against:moneyline,bets on the underdog,holdout,104,37,66,-0.03722,0.13164
+absences_against:moneyline,bets on the underdog,all,360,140,219,0.05460,0.07348
+absences_against:moneyline,favorite on every game,development,1087,726,358,-0.01833,0.02157
+absences_against:moneyline,favorite on every game,2025,272,177,94,-0.07003,0.04261
+absences_against:moneyline,favorite on every game,2026,209,141,67,-0.02166,0.04811
+absences_against:moneyline,favorite on every game,holdout,481,318,161,-0.04901,0.03188
+absences_against:moneyline,favorite on every game,all,1568,1044,519,-0.02774,0.01786
+absences_against:moneyline,favorite on the same games,development,541,360,181,-0.02414,0.03072
+absences_against:moneyline,favorite on the same games,2025,131,87,43,-0.04841,0.06096
+absences_against:moneyline,favorite on the same games,2026,104,71,32,-0.02950,0.06589
+absences_against:moneyline,favorite on the same games,holdout,235,158,75,-0.04004,0.04469
+absences_against:moneyline,favorite on the same games,all,776,518,256,-0.02895,0.02532

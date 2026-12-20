@@ -124,6 +124,10 @@ Errors are mean absolute points. The model's margins are also compressed: in 202
 
 With team projections that also count game-day inactive players (a bettor who does not wait for the inactive list), the baseline returned −46.0% of the bankroll on 371 bets (−12.4% on stake), and the median of 50,000 sampled plans was −22.4% with 7.3% profitable.
 
+## Follow-up: stacked learners and adjacent strategies
+
+A second plan ([`plan_v2_adjacent.json`](plan_v2_adjacent.json)) asked whether a richer learner on the same projections, or a rule built next to it, does better: learners stacked on every team's ranked projections, absences, and injury risk; learners trained on the closing line's errors; cover and upset classifiers; and fade, agreement, and absence rules. 22 strategies were chosen on 2021–2024 and judged on 2025–2026. None passed. Results: [`RESULTS_ADJACENT.md`](RESULTS_ADJACENT.md).
+
 ## Amendments after the lock
 
 1. In the provisional realized distribution a few flat-stake plans finished below -100% of the starting bankroll: the engine let a plan keep staking a fixed share of the starting bankroll after the bankroll was gone. Within each week the stakes are scaled down together so that they never exceed the bankroll remaining at the start of that week. A plan that reaches zero stops betting. Applies to every bankroll simulation. It changes only plans that would otherwise stake more than they hold; the 2026 baseline and every plan that stays solvent are unchanged. The pooled 2021-2026 baseline, which the interpretation rule reads as return on stake over about 2,450 bets, is settled without the limit so that a single bankroll running out across six seasons does not drop the later bets from the statistic.

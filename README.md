@@ -23,6 +23,8 @@ Adding literature-motivated usage shares and per-game rates (Phase 5) did not im
 
 A weekly version of the points learner, refit before every week, was used to bet NFL spreads, totals, and moneylines against closing lines for the 2026 season through December 17 (209 games). Across 250,000 sampled betting plans the median return was -17.5% of the starting bankroll and 9.4% of plans made money; the predeclared baseline returned -33.2% on 333 bets. Pooled over 2021-2026 the model's disagreements with the closing line carry no information about the result, so there is no evidence of a betting edge. Methods, tables, and limits: [`experiments/phase6/RESULTS.md`](experiments/phase6/RESULTS.md). Figures: [`experiments/phase6/figures/`](experiments/phase6/figures/).
 
+A follow-up tried 22 adjacent strategies on the same projections: learners stacked on each team's ranked projections, absences, and injury risk; learners trained on the closing line's errors; cover and upset classifiers; and fade, agreement, and absence rules. Strategies were chosen on 2021-2024 and judged on 2025-2026 (481 games). The three best in development all lost money held out (-1.8%, -5.5%, and -4.6% on stake), and no learner predicted the final margin better than the closing spread (9.57 points of average error against 9.94 for the best stacked learner). Two patterns stayed above break-even in both periods without passing the test: betting against the stacked learner's totals, and taking the spread against the team with more projected points inactive. Results: [`experiments/phase6/RESULTS_ADJACENT.md`](experiments/phase6/RESULTS_ADJACENT.md).
+
 ## Layout
 
 ```
@@ -46,9 +48,11 @@ python -m fantasy_football.phase4_runner --run-name final-ranking
 python -m fantasy_football.phase4_runner --experiment phase5 --feature-set phase5 --reference-run experiments/phase4/runs/<run> --run-name usage-features
 python -m pip install -e ".[figures]"
 python -m fantasy_football.phase6_runner
+python -m fantasy_football.phase6_sweep_runner
+python -m fantasy_football.phase6_sweep_checks
 ```
 
-The Phase 6 run downloads the schedule file with closing lines, the current weekly stats, and the weekly rosters; refits the weekly model before every week (about 40 minutes on four threads); and writes the forecasts, bet ledger, Monte Carlo summary, and figures under `experiments/phase6`. `--reuse-predictions` skips the refits.
+The Phase 6 run downloads the schedule file with closing lines, the current weekly stats, and the weekly rosters; refits the weekly model before every week (about 40 minutes on four threads); and writes the forecasts, bet ledger, Monte Carlo summary, and figures under `experiments/phase6`. `--reuse-predictions` skips the refits. The sweep reads those weekly projections, refits every game learner before each week, and scores the 22 adjacent strategies (about 20 minutes); `--redraw` redraws its three summary figures from the saved tables.
 
 The Phase 4 run takes about twelve minutes on eight threads and writes a run directory, the artifacts, `RESULTS.md`, and the workbook. `--rebuild-from <run>` regenerates the board and workbook without refitting; add `--refresh-featureranker` to rerun the FeatureRanker 3.0.4 evidence line. The injury-report download is `python -c "from pathlib import Path; from fantasy_football.phase3_injury import download_injury_reports; download_injury_reports(Path('experiments/phase3/data/raw'))"`.
 

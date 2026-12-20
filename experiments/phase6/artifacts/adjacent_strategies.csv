@@ -1,0 +1,89 @@
+strategy,label,family,blind,group,bets,return_on_stake,interval_low,interval_high
+sum_ols,Summed projections (original),reference,False,development,1632,-0.06336,-0.13097,0.00512
+cover_boost,"Cover classifier, boosting",line_aware,True,development,1632,0.00099,-0.05627,0.05994
+cover_logit,"Cover classifier, logistic",line_aware,True,development,1632,-0.06398,-0.12238,-0.00601
+miss_boost,Line-miss boosting,line_aware,True,development,1632,0.01089,-0.04722,0.06901
+miss_ridge,Line-miss ridge,line_aware,True,development,1632,-0.01259,-0.07164,0.04577
+stack_boost_deep,"Stacked boosting, deep",stack,True,development,1632,-0.05566,-0.11703,0.00621
+stack_boost_shallow,"Stacked boosting, shallow",stack,True,development,1632,-0.02535,-0.08974,0.04036
+stack_ridge,Stacked ridge,stack,True,development,1632,-0.07250,-0.13625,-0.00809
+stack_trees,Stacked extra trees,stack,True,development,1632,-0.00796,-0.07275,0.05936
+stack_blend,Stacked blend,stack,True,development,1632,-0.04665,-0.11014,0.01817
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,True,development,1632,-0.04083,-0.09999,0.01960
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,False,development,1632,-0.03950,-0.10199,0.02231
+fade_sum_ols,Fade summed projections,contrarian,False,development,1632,-0.01599,-0.06522,0.03329
+fade_stack_ridge,Fade stacked ridge,contrarian,True,development,1632,-0.00332,-0.05569,0.04830
+agree,Both models agree,filter,False,development,1254,-0.07594,-0.15075,0.00034
+favorites_only,Favorites only,filter,False,development,152,0.04005,-0.13933,0.22119
+absences_against,Against the more injured team,filter,True,development,1082,0.05293,-0.02428,0.12815
+absences_with,With the more injured team,filter,True,development,1082,-0.11441,-0.19390,-0.03302
+upset_boost,"Upset classifier, boosting",upset,True,development,363,0.00761,-0.12604,0.14269
+upset_logit,"Upset classifier, logistic",upset,True,development,238,-0.06557,-0.24463,0.11580
+upset_sum_ols,Upsets called by summed projections,upset,False,development,262,0.05118,-0.09608,0.20172
+upset_stack_ridge,Upsets called by stacked ridge,upset,True,development,200,0.02009,-0.13529,0.18417
+sum_ols,Summed projections (original),reference,False,2025,403,-0.06575,-0.20822,0.07943
+cover_boost,"Cover classifier, boosting",line_aware,True,2025,268,-0.11346,-0.25302,0.02727
+cover_logit,"Cover classifier, logistic",line_aware,True,2025,40,-0.10851,-0.52998,0.32098
+miss_boost,Line-miss boosting,line_aware,True,2025,373,-0.05255,-0.16056,0.05837
+miss_ridge,Line-miss ridge,line_aware,True,2025,462,-0.03590,-0.12928,0.05949
+stack_boost_deep,"Stacked boosting, deep",stack,True,2025,358,-0.14559,-0.27218,-0.01753
+stack_boost_shallow,"Stacked boosting, shallow",stack,True,2025,386,-0.11255,-0.23348,0.01111
+stack_ridge,Stacked ridge,stack,True,2025,351,-0.08243,-0.21875,0.05466
+stack_trees,Stacked extra trees,stack,True,2025,418,-0.08941,-0.20699,0.02949
+stack_blend,Stacked blend,stack,True,2025,384,-0.07347,-0.19762,0.05301
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,True,2025,389,-0.12698,-0.24683,-0.00110
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,False,2025,379,-0.13795,-0.26142,-0.01038
+fade_sum_ols,Fade summed projections,contrarian,False,2025,403,-0.02993,-0.13129,0.07289
+fade_stack_ridge,Fade stacked ridge,contrarian,True,2025,351,-0.02007,-0.12674,0.08663
+agree,Both models agree,filter,False,2025,295,-0.15436,-0.30692,0.00040
+favorites_only,Favorites only,filter,False,2025,42,-0.07243,-0.41669,0.27784
+absences_against,Against the more injured team,filter,True,2025,262,-0.00845,-0.15235,0.14351
+absences_with,With the more injured team,filter,True,2025,262,-0.11231,-0.27381,0.04612
+upset_boost,"Upset classifier, boosting",upset,True,2025,36,-0.05277,-0.42543,0.33370
+upset_logit,"Upset classifier, logistic",upset,True,2025,28,-0.29857,-0.83684,0.38801
+upset_sum_ols,Upsets called by summed projections,upset,False,2025,63,0.04107,-0.26694,0.35548
+upset_stack_ridge,Upsets called by stacked ridge,upset,True,2025,41,-0.17250,-0.49528,0.16330
+sum_ols,Summed projections (original),reference,False,2026,323,-0.09462,-0.24276,0.05636
+cover_boost,"Cover classifier, boosting",line_aware,True,2026,170,-0.01895,-0.19909,0.16877
+cover_logit,"Cover classifier, logistic",line_aware,True,2026,68,-0.13129,-0.46350,0.22325
+miss_boost,Line-miss boosting,line_aware,True,2026,211,-0.00333,-0.14388,0.13987
+miss_ridge,Line-miss ridge,line_aware,True,2026,369,0.00138,-0.09674,0.09896
+stack_boost_deep,"Stacked boosting, deep",stack,True,2026,262,-0.00062,-0.15971,0.16021
+stack_boost_shallow,"Stacked boosting, shallow",stack,True,2026,288,-0.09771,-0.24751,0.05504
+stack_ridge,Stacked ridge,stack,True,2026,267,-0.12648,-0.27448,0.02179
+stack_trees,Stacked extra trees,stack,True,2026,311,-0.10226,-0.25157,0.04956
+stack_blend,Stacked blend,stack,True,2026,273,-0.06109,-0.21331,0.09431
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,True,2026,284,-0.09614,-0.22890,0.03807
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,False,2026,311,-0.13338,-0.26224,0.00024
+fade_sum_ols,Fade summed projections,contrarian,False,2026,323,-0.00823,-0.11277,0.09635
+fade_stack_ridge,Fade stacked ridge,contrarian,True,2026,267,0.02859,-0.09997,0.15850
+agree,Both models agree,filter,False,2026,214,-0.12802,-0.29976,0.05133
+favorites_only,Favorites only,filter,False,2026,24,-0.42426,-0.85757,0.06313
+absences_against,Against the more injured team,filter,True,2026,208,0.02344,-0.14455,0.18997
+absences_with,With the more injured team,filter,True,2026,208,-0.14631,-0.31777,0.02759
+upset_boost,"Upset classifier, boosting",upset,True,2026,35,0.25600,-0.30634,0.85055
+upset_logit,"Upset classifier, logistic",upset,True,2026,27,-0.25148,-0.73917,0.30417
+upset_sum_ols,Upsets called by summed projections,upset,False,2026,56,-0.11959,-0.43945,0.21903
+upset_stack_ridge,Upsets called by stacked ridge,upset,True,2026,24,0.11927,-0.33801,0.60625
+sum_ols,Summed projections (original),reference,False,holdout,726,-0.07860,-0.18010,0.02463
+cover_boost,"Cover classifier, boosting",line_aware,True,holdout,438,-0.07678,-0.18725,0.03769
+cover_logit,"Cover classifier, logistic",line_aware,True,holdout,108,-0.12285,-0.38099,0.15648
+miss_boost,Line-miss boosting,line_aware,True,holdout,584,-0.03476,-0.12254,0.05085
+miss_ridge,Line-miss ridge,line_aware,True,holdout,831,-0.01934,-0.08699,0.04950
+stack_boost_deep,"Stacked boosting, deep",stack,True,holdout,620,-0.08433,-0.18445,0.01733
+stack_boost_shallow,"Stacked boosting, shallow",stack,True,holdout,674,-0.10621,-0.20299,-0.00919
+stack_ridge,Stacked ridge,stack,True,holdout,618,-0.10146,-0.20119,0.00464
+stack_trees,Stacked extra trees,stack,True,holdout,729,-0.09489,-0.18664,-0.00152
+stack_blend,Stacked blend,stack,True,holdout,657,-0.06832,-0.16744,0.03371
+stack_ridge_rescaled,"Stacked ridge, rescaled",stack,True,holdout,673,-0.11397,-0.20419,-0.02256
+sum_ols_rescaled,"Summed projections, rescaled",rescaled_reference,False,holdout,690,-0.13589,-0.22494,-0.04698
+fade_sum_ols,Fade summed projections,contrarian,False,holdout,726,-0.02028,-0.09288,0.05266
+fade_stack_ridge,Fade stacked ridge,contrarian,True,holdout,618,0.00095,-0.08424,0.08429
+agree,Both models agree,filter,False,holdout,509,-0.14328,-0.25576,-0.02706
+favorites_only,Favorites only,filter,False,holdout,66,-0.20037,-0.47874,0.08489
+absences_against,Against the more injured team,filter,True,holdout,470,0.00566,-0.10309,0.11942
+absences_with,With the more injured team,filter,True,holdout,470,-0.12736,-0.24496,-0.01066
+upset_boost,"Upset classifier, boosting",upset,True,holdout,71,0.09944,-0.22685,0.46000
+upset_logit,"Upset classifier, logistic",upset,True,holdout,55,-0.27545,-0.64705,0.15631
+upset_sum_ols,Upsets called by summed projections,upset,False,holdout,119,-0.03454,-0.25453,0.19249
+upset_stack_ridge,Upsets called by stacked ridge,upset,True,holdout,65,-0.06477,-0.33667,0.21142
