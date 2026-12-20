@@ -1,0 +1,78 @@
+{
+  "plan_version": 1,
+  "phase": 6,
+  "title": "Weekly retraining and game-market betting backtest",
+  "locked_at_utc": "2026-12-20T00:09:50+00:00",
+  "lock_statement": "Written after the 2020-2025 walk-forward and before any 2026 forecast, bet, or return was computed or inspected. Thresholds and sampling ranges below come from 2021-2025 model-versus-line gaps only.",
+  "question": "What season-to-date 2026 return would a reasonable bettor have realized on NFL game markets using the fantasy-points model, retrained before every week on all data available at that time?",
+  "data": {
+    "schedule_results_and_closing_lines": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "weekly_player_stats": "nflverse stats_player release, 1999-2025 from data/processed/player_games.parquet, 2026 from the live release",
+    "weekly_rosters": "nflverse weekly_rosters release, 2019-2026",
+    "first_season": 2019,
+    "first_season_reason": "Weekly rosters separate game-day inactives (INA) from actives (ACT) only from 2019.",
+    "evaluation_cutoff": "Every 2026 regular-season game with a final score in the schedule file at download time."
+  },
+  "player_model": {
+    "learner": "Phase 4 ext_et_all: Extra Trees, 180 trees, depth 14, leaf 5, max_features 0.7, median imputation",
+    "target": "ESPN full-PPR points in one game (config/scoring_espn_full_ppr_2026.json); active players without a box-score line score zero",
+    "rows": "QB, RB, WR, TE on a team's game-day active list",
+    "inputs": "79 lagged columns: last-game, 3-game, 8-game, exponentially weighted, season-to-date, and previous-season player form; team offense and opponent defense form; age, experience, draft slot, home, week, position, announced starting quarterback",
+    "leakage_rule": "Every input for week w uses only games that ended before week w. Same-week Thursday results are not used for Sunday games.",
+    "kickoff_information": "The game-day active list and the starting quarterback are target-week facts. They are public before kickoff and are in the closing line, so bets are modeled as placed at the close.",
+    "retraining": "Refit before every week on all active-list rows from at most six prior seasons plus the current season to date.",
+    "seeds": "History 2020-2025 uses seed 20260809. The 2026 season is refit under ten seeds, 20260809 through 20260818."
+  },
+  "game_model": {
+    "team_projection": "Sum of predicted points over a team's active QB, RB, WR, TE",
+    "mapping": "Ordinary least squares of team score on team projection, the opponent's exponentially weighted fantasy points allowed, and home field; refit before every week on all earlier team-games with walk-forward projections from 2020",
+    "outputs": "Model margin and total; residual standard deviations for margin and total",
+    "first_bet_season": 2021
+  },
+  "markets": {
+    "spread": "Model side when |model margin - closing spread| meets the threshold; settled against the closing spread",
+    "total": "Over or under when |model total - closing total| meets the threshold; settled against the closing total",
+    "moneyline": "Same trigger and side as the spread bet; settled on the winner at the closing moneyline"
+  },
+  "baseline_strategy": {
+    "stake": "Flat 1% of the starting bankroll per bet",
+    "spread_and_moneyline_threshold_points": 3.0,
+    "total_threshold_points": 2.0,
+    "threshold_rule": "Median absolute 2021-2025 gap (3.11 and 2.21 points) rounded to the nearest half point",
+    "prices": "Recorded closing odds, no slippage, every signal placed",
+    "seed": 20260809
+  },
+  "strategy_sampling": {
+    "markets": "Uniform over the seven non-empty subsets of spread, total, moneyline",
+    "spread_and_moneyline_threshold_points": "Uniform 0 to 6.6 (85th percentile of 2021-2025 gaps)",
+    "total_threshold_points": "Uniform 0 to 4.7 (85th percentile of 2021-2025 gaps)",
+    "weekly_bet_cap": "None (40%), or the strongest 3, 5, or 8 signals (20% each)",
+    "staking": "Flat fraction of starting bankroll (50%), fixed fraction of current bankroll (25%), fractional Kelly on current bankroll (25%)",
+    "unit": "Uniform 0.5% to 3% of bankroll",
+    "kelly": "Multiplier uniform 0.1 to 0.5; model gap shrunk toward the line by a factor uniform 0.1 to 0.5; stake capped at 5%",
+    "prices": "Recorded closing odds (50%); flat -110 on spreads and totals (25%); reduced juice -105 with vig-free moneylines less 2% commission, an exchange or prediction-market proxy (25%)",
+    "execution": "Each spread or total bet moves half a point for or against with total probability uniform 0 to 50%; moneyline payout noise scaled the same way; each signal skipped with probability uniform 0 to 15%",
+    "model_seed": "Uniform over the ten 2026 refits"
+  },
+  "monte_carlo": {
+    "random_seed": 20261219,
+    "realized": "250,000 sampled strategies settled on the actual 2026 results",
+    "resampled": "250,000 sampled strategies with games resampled with replacement inside each week; 100,000 resamples of the baseline",
+    "no_edge_null": "250,000 sampled strategies and 100,000 baseline seasons in which every result is the closing line plus a 2010-2025 closing-line error drawn at random with a random margin sign",
+    "history": "50,000 sampled strategies per season for 2021-2025 on actual results",
+    "long_run": "250,000 sampled strategies on seasons of the 2026 size drawn with replacement from all 2021-2026 games",
+    "sensitivity": "Baseline and 50,000 strategies with team projections that include game-day inactives (no late injury information)"
+  },
+  "reporting": {
+    "primary": "Distribution of realized 2026 season return on starting bankroll across sampled strategies, with the baseline as a fixed reference",
+    "secondary": "Return on stake, record by market, realized percentile within the no-edge null, resampling interval, 2021-2025 returns, slope of closing-line error on the model gap",
+    "interpretation_rule": "Evidence of an edge requires the 2021-2026 slope of closing-line error on the model gap to exceed zero by two standard errors or the baseline's pooled 2021-2026 return on stake to have a resampling interval above zero. A positive single-season return alone is not evidence of an edge."
+  },
+  "evidence_seen_before_lock": {
+    "player_mae_2020_2025": "3.65 to 3.94 points against 4.33 to 4.47 for an exponentially weighted average",
+    "model_margin_mae_2021_2025": "9.29 to 11.25 points against 8.74 to 10.78 for the closing spread",
+    "slope_margin_2021_2025": "-0.073 (standard error 0.076)",
+    "slope_total_2021_2025": "-0.182 (standard error 0.109)",
+    "baseline_record_2021_2025": "Spread 346-340 at the 3.0 threshold; total 334-379 at the 2.0 threshold"
+  }
+}
