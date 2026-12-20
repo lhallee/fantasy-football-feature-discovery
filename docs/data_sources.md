@@ -64,6 +64,18 @@ Current status is also excluded from modeling. About half of historical Week 1 f
 
 The current snapshot has no 2026 game statistics, which is expected before the regular season. It also lacks a current injury feed, schedule effects, and team-context features. A post-cut refresh would answer a later information-origin question and must be versioned separately rather than overwriting the August 9 prospective forecast.
 
+## Phase 6 sources
+
+The betting backtest adds three downloads, recorded with sizes and SHA-256 digests in `experiments/phase6/data_manifest.json`:
+
+```text
+https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.parquet
+https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_{YEAR}.parquet
+```
+
+`games.csv` holds the schedule, final scores, and closing spread, total, and moneyline with prices for every game; `spread_line` is positive when the home team is favored. The weekly roster files mark game-day inactive players (`INA`) from 2019, which sets the first season of the weekly model.
+
 ## Public sources considered but not used
 
 - nflverse play-by-play covers 1999 onward and would add about 488 MB. It remains under the 1 GB cap, but the player-week tables already answer this first season-level question with simpler lineage and lower compute.

@@ -1,0 +1,87 @@
+{
+  "manifest_version": 1,
+  "verified_at_utc": "2026-12-20T00:40:13+00:00",
+  "current_season": 2026,
+  "files": [
+    {
+      "dataset": "schedule",
+      "season": null,
+      "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "path": "games.csv",
+      "size_bytes": 2196449,
+      "sha256": "b212e223aaa28d01cf48f933669c61a5d9b93c971a08422f09bcfb4e588cb158"
+    },
+    {
+      "dataset": "weekly_player_stats",
+      "season": 2026,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.parquet",
+      "path": "stats/stats_player_week_2026.parquet",
+      "size_bytes": 678689,
+      "sha256": "23175e217ea8a2d2e4ee0e20bd735867218e883aef5fef752662c7392d5ae62e"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2019,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2019.parquet",
+      "path": "rosters/roster_weekly_2019.parquet",
+      "size_bytes": 804240,
+      "sha256": "4018ccbf1529061cee93f5f03bf80a901ac40072c0d9ac61fceeeebfbe6f9527"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2020,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2020.parquet",
+      "path": "rosters/roster_weekly_2020.parquet",
+      "size_bytes": 882309,
+      "sha256": "f71d188dd949686d23cdbf1a72decd8aec28afeaa7e2c40708a566c6d4d31dff"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2021,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2021.parquet",
+      "path": "rosters/roster_weekly_2021.parquet",
+      "size_bytes": 838075,
+      "sha256": "2f11d7b908a256f85ce97ac3fd3b8b6cc3c07d27eec0b0b6f2f874445d62fe7b"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2022,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2022.parquet",
+      "path": "rosters/roster_weekly_2022.parquet",
+      "size_bytes": 839725,
+      "sha256": "bdea77bda1cd12292d520f0b1c64f2cc7455cc0e0ee44109710fa13cc5912f31"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2023,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2023.parquet",
+      "path": "rosters/roster_weekly_2023.parquet",
+      "size_bytes": 832424,
+      "sha256": "67733b61db030b59d312c27bab6704a170fcd81506949dca4a6d026c3924bd05"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2024,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2024.parquet",
+      "path": "rosters/roster_weekly_2024.parquet",
+      "size_bytes": 871209,
+      "sha256": "407fb943428c8937639d2b5a1ead6ed7764b1143d629b152f5b00548ef255f29"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2025,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2025.parquet",
+      "path": "rosters/roster_weekly_2025.parquet",
+      "size_bytes": 881037,
+      "sha256": "2666b24c7f1a6e5c1d2e2a0e18a4938ea7704c9f3a5ff04803ae35b67a1454ba"
+    },
+    {
+      "dataset": "weekly_rosters",
+      "season": 2026,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
+      "path": "rosters/roster_weekly_2026.parquet",
+      "size_bytes": 855697,
+      "sha256": "f8d2ea5e50427a4785ff5e5bfb60013042033487746e6e17f8cb532793fbd59c"
+    }
+  ]
+}

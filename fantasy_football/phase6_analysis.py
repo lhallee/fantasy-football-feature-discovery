@@ -148,6 +148,29 @@ def signal_slope(forecasts: pd.DataFrame) -> dict[str, float]:
     return output
 
 
+def line_profile(forecasts: pd.DataFrame, threshold: float) -> dict[str, float]:
+    """Describe how the model's margins sit against the closing spreads.
+
+    A slope of the model margin on the spread below one means the model rates
+    favorites lower than the market does, so its spread bets lean to underdogs.
+    """
+    played = forecasts[forecasts["played"]]
+    margin, spread = played["model_margin"], played["spread_line"]
+    gap = margin - spread
+    bets = gap.abs() >= threshold
+    on_underdog = bets & (np.sign(gap) != np.sign(spread)) & (spread != 0)
+    return {
+        "games": len(played),
+        "model_margin_sd": float(margin.std()),
+        "spread_sd": float(spread.std()),
+        "model_total_sd": float(played["model_total"].std()),
+        "total_line_sd": float(played["total_line"].std()),
+        "slope_of_model_margin_on_spread": float(margin.cov(spread) / spread.var()),
+        "spread_bets": int(bets.sum()),
+        "share_of_spread_bets_on_underdog": float(on_underdog.sum() / bets.sum()),
+    }
+
+
 def _wilson(wins: int, decided: int) -> tuple[float, float]:
     if decided == 0:
         return float("nan"), float("nan")
@@ -340,8 +363,10 @@ def run_monte_carlo(
     pooled = pooled_arrays([*history.values(), current])
     pooled_plans = sample_strategies(rng, draws, 1, spread_max, total_max)
     long_run = simulate(pooled, pooled_plans, rng, resample="pooled", week=current.week)
-    pooled_baseline = simulate(pooled, base, rng)
-    pooled_resampled = simulate(pooled, repeated, rng, resample="within_week")
+    pooled_baseline = simulate(pooled, base, rng, limit_to_bankroll=False)
+    pooled_resampled = simulate(
+        pooled, repeated, rng, resample="within_week", limit_to_bankroll=False
+    )
     pooled_stake_return = _return_on_stake(pooled_resampled)
     long_run_baseline = simulate(
         pooled, repeated, rng, resample="pooled", week=current.week

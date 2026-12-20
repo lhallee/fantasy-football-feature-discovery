@@ -202,6 +202,7 @@ def simulate(
     week: np.ndarray | None = None,
     null_errors: np.ndarray | None = None,
     batch: int = 4000,
+    limit_to_bankroll: bool = True,
 ) -> dict[str, np.ndarray]:
     """Run every strategy draw through a season and return bankroll outcomes.
 
@@ -210,13 +211,20 @@ def simulate(
     inside each week, and ``"pooled"`` fills the ``week`` template with games
     drawn from every game in ``arrays``. ``null_errors`` is a ``(m, 2)`` pool of
     historical closing-line errors for margin and total; when given, results
-    are redrawn as the line plus a random error with a random margin sign.
+    are redrawn as the line plus a random error with a random margin sign, and
+    the winner follows the vig-free closing moneyline through the same error.
+    A week's stakes never exceed the bankroll left at its start; pass
+    ``limit_to_bankroll=False`` to measure return on stake over a span of
+    games without a bankroll, as the pooled multi-season baseline does.
     """
     draws = len(strategies["seed"])
     week = arrays.week if week is None else week
     slots = len(week)
     weeks = int(week.max()) + 1
     outputs: dict[str, list[np.ndarray]] = {}
+    ranked = None
+    if null_errors is not None:
+        ranked = np.sort(np.concatenate([null_errors[:, 0], -null_errors[:, 0]]))
     for start in range(0, draws, batch):
         stop = min(start + batch, draws)
         part = {name: values[start:stop] for name, values in strategies.items()}
@@ -229,7 +237,17 @@ def simulate(
             index = rng.integers(0, len(arrays.game_id), (size, slots))
         else:
             raise ValueError(f"Unknown resample mode: {resample!r}")
-        result = _simulate_batch(arrays, part, rng, index, week, weeks, null_errors)
+        result = _simulate_batch(
+            arrays,
+            part,
+            rng,
+            index,
+            week,
+            weeks,
+            null_errors,
+            ranked,
+            limit_to_bankroll,
+        )
         for name, values in result.items():
             outputs.setdefault(name, []).append(values)
     return {name: np.concatenate(values) for name, values in outputs.items()}
@@ -243,6 +261,8 @@ def _simulate_batch(
     week: np.ndarray,
     weeks: int,
     null_errors: np.ndarray | None,
+    ranked: np.ndarray | None,
+    limit_to_bankroll: bool,
 ) -> dict[str, np.ndarray]:
     size, slots = index.shape
     column = lambda values: values[:, None]
@@ -252,14 +272,22 @@ def _simulate_batch(
     total_sd = arrays.total_sd[index]
     model_margin = arrays.model_margin[column(part["seed"]), index]
     model_total = arrays.model_total[column(part["seed"]), index]
-    if null_errors is None:
+    if null_errors is None or ranked is None:
         result = arrays.result[index]
         total = arrays.total[index]
+        winner = result
     else:
         error = null_errors[rng.integers(0, len(null_errors), (size, slots))]
         sign = rng.choice([-1.0, 1.0], size=(size, slots))
-        result = spread_line + sign * error[..., 0]
+        margin_error = sign * error[..., 0]
+        result = spread_line + margin_error
         total = total_line + error[..., 1]
+        below = np.searchsorted(ranked, margin_error, side="left")
+        ties = np.searchsorted(ranked, margin_error, side="right") - below
+        quantile = (below + ties * rng.random((size, slots))) / len(ranked)
+        implied = 1.0 / (1.0 + arrays.net_odds[4:6][:, index])  # (2, n, g)
+        fair_home = implied[0] / implied.sum(axis=0)
+        winner = np.where(quantile > 1.0 - fair_home, 1.0, -1.0)
 
     prices = _prices(arrays, part["pricing"], index)  # (n, 6, g)
     margin_gap = model_margin - spread_line
@@ -278,7 +306,7 @@ def _simulate_batch(
         [
             side * (result - spread_line) + slip[0],
             np.where(over, 1.0, -1.0) * (total - total_line) + slip[1],
-            side * result,
+            side * winner,
         ],
         axis=1,
     )  # (n, 3, g)
@@ -333,8 +361,15 @@ def _simulate_batch(
             strength[:, :, columns].reshape(flat_shape),
             part["weekly_cap"],
         ).reshape(size, 3, len(columns))
-        base = np.where(compounding, np.clip(bankroll, 0.0, None), 1.0)
+        available = np.clip(bankroll, 0.0, None)
+        base = np.where(compounding, available, 1.0)
         stake = np.where(chosen, fraction[:, :, columns], 0.0) * base[:, None, None]
+        if limit_to_bankroll:
+            wanted = stake.sum(axis=(1, 2))
+            affordable = np.divide(
+                available, wanted, out=np.ones_like(wanted), where=wanted > available
+            )
+            stake = stake * affordable[:, None, None]
         gain = stake * unit_profit[:, :, columns]
         outcome = cover[:, :, columns]
         staked += stake.sum(axis=2)
@@ -396,5 +431,6 @@ def summarize(values: np.ndarray) -> dict[str, float]:
         "p95": float(quantiles[4]),
         "share_profitable": float((values > 0).mean()),
         "share_down_10pct_or_more": float((values <= -0.10).mean()),
+        "share_down_50pct_or_more": float((values <= -0.50).mean()),
         "share_up_10pct_or_more": float((values >= 0.10).mean()),
     }

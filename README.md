@@ -19,11 +19,15 @@ The injury label is an Out or Doubtful listing with a physical injury on an offi
 
 Adding literature-motivated usage shares and per-game rates (Phase 5) did not improve either track under the same protocol, so Phase 4 is the final model.
 
+### Betting backtest (Phase 6)
+
+A weekly version of the points learner, refit before every week, was used to bet NFL spreads, totals, and moneylines against closing lines for the 2026 season through December 17 (209 games). Across 250,000 sampled betting plans the median return was -17.5% of the starting bankroll and 9.4% of plans made money; the predeclared baseline returned -33.2% on 333 bets. Pooled over 2021-2026 the model's disagreements with the closing line carry no information about the result, so there is no evidence of a betting edge. Methods, tables, and limits: [`experiments/phase6/RESULTS.md`](experiments/phase6/RESULTS.md). Figures: [`experiments/phase6/figures/`](experiments/phase6/figures/).
+
 ## Layout
 
 ```
-fantasy_football/   data build, Phase 2 features and cohort, injury label, Phase 4 modeling and workbook
-experiments/        LEDGER.md plus the Phase 2 production record, Phase 3 injury data and screen, Phase 4 and 5 runs
+fantasy_football/   data build, Phase 2 features and cohort, injury label, Phase 4 modeling and workbook, Phase 6 betting backtest
+experiments/        LEDGER.md plus the Phase 2 production record, Phase 3 injury data and screen, Phase 4 and 5 runs, Phase 6 results and figures
 artifacts/          Phase 2 production models and predictions (points reference and kicker forecast)
 data/               raw nflverse releases (ignored except the manifest) and processed tables
 docs/               data sources, scoring notes, and the report
@@ -40,7 +44,11 @@ python -m fantasy_football download --workers 4
 python -m fantasy_football build
 python -m fantasy_football.phase4_runner --run-name final-ranking
 python -m fantasy_football.phase4_runner --experiment phase5 --feature-set phase5 --reference-run experiments/phase4/runs/<run> --run-name usage-features
+python -m pip install -e ".[figures]"
+python -m fantasy_football.phase6_runner
 ```
+
+The Phase 6 run downloads the schedule file with closing lines, the current weekly stats, and the weekly rosters; refits the weekly model before every week (about 40 minutes on four threads); and writes the forecasts, bet ledger, Monte Carlo summary, and figures under `experiments/phase6`. `--reuse-predictions` skips the refits.
 
 The Phase 4 run takes about twelve minutes on eight threads and writes a run directory, the artifacts, `RESULTS.md`, and the workbook. `--rebuild-from <run>` regenerates the board and workbook without refitting; add `--refresh-featureranker` to rerun the FeatureRanker 3.0.4 evidence line. The injury-report download is `python -c "from pathlib import Path; from fantasy_football.phase3_injury import download_injury_reports; download_injury_reports(Path('experiments/phase3/data/raw'))"`.
 

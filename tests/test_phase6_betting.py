@@ -202,3 +202,42 @@ def test_resampling_modes_keep_the_season_shape() -> None:
     drawn = simulate(pooled, plans, rng, resample="pooled", week=arrays.week)
     assert drawn["path"].shape == (300, 3)
     assert (drawn["bets"][:, 0] == 4.0).all()
+
+
+def test_stakes_never_exceed_the_remaining_bankroll() -> None:
+    arrays = _arrays(
+        result=[-10.0, -10.0, 10.0],
+        total=[40.0] * 3,
+        model_margin=[8.0] * 3,
+        model_total=[44.5] * 3,
+        week=[0, 0, 1],
+    )
+    plan = baseline_strategy(2.0, 2.0, markets=("spread",))
+    plan["unit"] = np.array([0.8])
+    out = simulate(arrays, plan, np.random.default_rng(0))
+    assert out["path"][0].tolist() == pytest.approx([1.0, 0.0, 0.0])
+    assert out["staked"][0, 0] == pytest.approx(1.0)
+    assert out["bets"][0, 0] == 2.0
+    free = simulate(arrays, plan, np.random.default_rng(0), limit_to_bankroll=False)
+    assert free["staked"][0, 0] == pytest.approx(2.4)
+    assert free["bets"][0, 0] == 3.0
+    assert free["path"][0, 1] == pytest.approx(-0.6)
+
+
+def test_no_edge_null_prices_moneylines_at_the_vig_free_probability() -> None:
+    rng = np.random.default_rng(11)
+    games = 200
+    arrays = _arrays(
+        result=[0.0] * games,
+        total=[0.0] * games,
+        model_margin=[9.0] * games,
+        model_total=[44.5] * games,
+        week=list(np.repeat(np.arange(10), 20)),
+    )
+    plans = repeat_strategy(baseline_strategy(0.0, 0.0, markets=("moneyline",)), 4000)
+    errors = np.column_stack([rng.normal(0, 13, 5000), rng.normal(0, 13, 5000)])
+    out = simulate(arrays, plans, rng, null_errors=errors)
+    home, away = 1 / (1 + 100 / 150), 1 / (1 + 1.3)
+    fair = home / (home + away)
+    expected = 0.01 * games * (fair * (1 + 100 / 150) - 1)
+    assert out["season_return"].mean() == pytest.approx(expected, abs=0.004)

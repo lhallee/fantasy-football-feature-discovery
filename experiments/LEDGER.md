@@ -57,6 +57,20 @@ Plan: `experiments/phase5/plan_v1.json`. Run: `runs/*usage-features-v1`. Motivat
 
 Points: discovery 0.7197 for the new Extra Trees against 0.7196 for the Phase 4 reference; audit 0.7548 against 0.7557; the best blend 0.7574 was inside tolerance and the rule kept the reference. Injury: see `experiments/phase5/RESULTS.md`. No adoption. The Phase 4 workbook remains final.
 
+## Phase 6 (negative result): weekly retraining and game-market bets
+
+Plan: `experiments/phase6/plan_v1.json` (two recorded amendments). Results: `experiments/phase6/RESULTS.md`. Figures: `experiments/phase6/figures/`. Run: `python -m fantasy_football.phase6_runner`.
+
+Question: what a bettor would have returned in the 2026 season to date by refitting the points learner before every week and betting NFL spreads, totals, and moneylines where the model disagreed with the closing line.
+
+Method: the Phase 4 Extra Trees learner predicts one game of full-PPR points for each QB, RB, WR, and TE on a game-day active list from 79 lagged inputs, refit before every week on at most six prior seasons plus the season to date (walk-forward 2020-2026; ten seeds for 2026). Team projections map to a margin and total through a regression refit weekly on earlier games. Bets settle at nflverse closing lines and prices. The plan fixed a baseline (1% flat stakes, thresholds 3.0 and 2.0 points from 2021-2025 gaps) and the sampling ranges for 250,000 betting plans before any 2026 forecast was scored. 1.7 million seasons were simulated: actual results, games redrawn within weeks, a no-edge benchmark built from 2010-2025 closing-line errors, each of 2021-2025, long-run seasons, and a run without late injury information.
+
+Results for 209 games through 2026-12-17: the median sampled plan returned -17.5% of the starting bankroll (middle half -32.6% to -7.2%, 5th to 95th percentile -61.7% to +5.0%); 9.4% of plans made money. The baseline placed 333 bets (spread 48-56-4, total 58-59, moneyline 29-79) and returned -33.2% of the bankroll, -10.0% on stake, at the 23rd percentile of no-edge seasons; across the ten refits it returned -33.2% to -11.5%. Pooled 2021-2026: slope of closing-line error on the model gap -0.080 (SE 0.071) for the margin and -0.217 (0.100) for the total; baseline return on stake -7.1% (95% interval -12.5% to -1.5%) over 2,454 bets. No evidence of an edge under the predeclared rule.
+
+Diagnosis: the weekly model beats a recency average for players (2026 MAE 3.68 against 4.28 points) but trails the closing spread for games (margin MAE 10.17 against 9.37). Its margins are compressed (SD 3.05 against 5.84 for the spreads), so 97% of baseline spread bets take the underdog.
+
+Amendments after the lock, both made after provisional 2026 results were seen: stakes are limited to the bankroll that remains, and moneyline winners in the no-edge benchmark follow vig-free closing prices. Neither changes a bet or the 2026 baseline.
+
 ## Environment notes
 
 - Hash chains recorded before the consolidation assume LF line endings. `.gitattributes` now normalizes text to LF; on a checkout with `core.autocrlf=true` earlier digests will not match the working files.

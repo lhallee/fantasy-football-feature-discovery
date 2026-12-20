@@ -74,5 +74,23 @@
     "slope_margin_2021_2025": "-0.073 (standard error 0.076)",
     "slope_total_2021_2025": "-0.182 (standard error 0.109)",
     "baseline_record_2021_2025": "Spread 346-340 at the 3.0 threshold; total 334-379 at the 2.0 threshold"
-  }
+  },
+  "amendments": [
+    {
+      "amendment": 1,
+      "recorded_utc": "2026-12-20T00:26:00+00:00",
+      "seen_before_amendment": "Provisional 2026 results from two and four of the ten model seeds at reduced draw counts.",
+      "trigger": "In the provisional realized distribution a few flat-stake plans finished below -100% of the starting bankroll: the engine let a plan keep staking a fixed share of the starting bankroll after the bankroll was gone.",
+      "change": "Within each week the stakes are scaled down together so that they never exceed the bankroll remaining at the start of that week. A plan that reaches zero stops betting.",
+      "scope": "Applies to every bankroll simulation. It changes only plans that would otherwise stake more than they hold; the 2026 baseline and every plan that stays solvent are unchanged. The pooled 2021-2026 baseline, which the interpretation rule reads as return on stake over about 2,450 bets, is settled without the limit so that a single bankroll running out across six seasons does not drop the later bets from the statistic."
+    },
+    {
+      "amendment": 2,
+      "recorded_utc": "2026-12-20T00:26:00+00:00",
+      "seen_before_amendment": "Provisional 2026 results from two and four of the ten model seeds at reduced draw counts.",
+      "trigger": "A check of the no-edge null against 2010-2025 closing moneylines. The plan drew the winner from the closing spread plus a random spread error, which priced underdog moneylines at -7.9%, -1.8%, +1.2%, and -2.0% expected return for spreads of 0.5-3, 3-6.5, 6.5-10, and 10+ points, against -2.8% in every bucket under vig-free closing prices. A no-edge benchmark should lose the bookmaker's margin on every bet.",
+      "change": "In the no-edge null the winner is drawn at the vig-free closing moneyline probability, tied to the same simulated margin error by its quantile (the home team wins when the quantile exceeds one minus its vig-free probability). Spread and total settlement in the null are unchanged.",
+      "scope": "Applies only to moneyline bets in the no-edge null. Realized, resampled, historical, and long-run results are unaffected."
+    }
+  ]
 }

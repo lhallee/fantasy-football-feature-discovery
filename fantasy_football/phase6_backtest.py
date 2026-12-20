@@ -193,3 +193,40 @@ def forecast_accuracy(forecasts: pd.DataFrame) -> pd.DataFrame:
 
     by_season = played.groupby("season").apply(summarize, include_groups=False)
     return by_season.reset_index()
+
+
+def player_accuracy(predictions: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
+    """Score active-player predictions by season against a recency average.
+
+    The reference is the player's exponentially weighted points before the
+    game, with zero for a player who has no earlier game. Seasons refit under
+    several seeds are scored on the first seed.
+    """
+    first_seed = predictions.groupby("season")["seed"].transform("min")
+    rows = predictions[
+        (predictions["status"] == "ACT") & (predictions["seed"] == first_seed)
+    ]
+    keys = ["period", "player_id"]
+    reference = table.loc[:, [*keys, "ewm_points"]]
+    rows = rows.merge(reference, on=keys, how="left", validate="many_to_one")
+    rows["recency"] = rows["ewm_points"].fillna(0.0)
+
+    def summarize(group: pd.DataFrame) -> pd.Series:
+        error = group["prediction"] - group["points"]
+        return pd.Series(
+            {
+                "player_games": len(group),
+                "model_mae": error.abs().mean(),
+                "recency_mae": (group["recency"] - group["points"]).abs().mean(),
+                "model_bias": error.mean(),
+                "model_spearman": group["prediction"].corr(
+                    group["points"], method="spearman"
+                ),
+                "recency_spearman": group["recency"].corr(
+                    group["points"], method="spearman"
+                ),
+            }
+        )
+
+    by_season = rows.groupby("season").apply(summarize, include_groups=False)
+    return by_season.reset_index()
