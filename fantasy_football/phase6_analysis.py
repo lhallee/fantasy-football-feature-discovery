@@ -308,7 +308,7 @@ def _group_summaries(
 def run_monte_carlo(
     current: SeasonArrays,
     history: dict[int, SeasonArrays],
-    roster_view: SeasonArrays,
+    roster_view: SeasonArrays | None,
     errors: np.ndarray,
     thresholds: dict[str, float],
     draws: int,
@@ -316,7 +316,11 @@ def run_monte_carlo(
     history_draws: int,
     random_seed: int,
 ) -> tuple[dict[str, object], dict[str, object]]:
-    """Run every simulation in the plan; return the summary and figure inputs."""
+    """Run every simulation in the plan; return the summary and figure inputs.
+
+    ``roster_view`` is the sensitivity season without late injury information;
+    pass ``None`` to skip it.
+    """
     rng = np.random.default_rng(random_seed)
     seeds = current.model_margin.shape[0]
     spread_max = thresholds["spread_max"]
@@ -372,8 +376,14 @@ def run_monte_carlo(
         pooled, repeated, rng, resample="pooled", week=current.week
     )
 
-    roster_plans = sample_strategies(rng, history_draws, 1, spread_max, total_max)
-    roster_output = simulate(roster_view, roster_plans, rng)
+    sensitivity: dict[str, object] = {}
+    if roster_view is not None:
+        roster_plans = sample_strategies(rng, history_draws, 1, spread_max, total_max)
+        roster_output = describe(simulate(roster_view, roster_plans, rng))
+        sensitivity = {
+            "baseline": describe_baseline(simulate(roster_view, base, rng)),
+            "strategies": roster_output,
+        }
 
     summary: dict[str, object] = {
         "draws": {
@@ -386,10 +396,10 @@ def run_monte_carlo(
             "pooled_baseline_resampled": baseline_draws,
             "long_run_baseline": baseline_draws,
             "per_history_season": history_draws,
-            "roster_view": history_draws,
+            "roster_view": history_draws if sensitivity else 0,
             "total_simulated_seasons": 4 * draws
             + 4 * baseline_draws
-            + (len(history) + 1) * history_draws,
+            + (len(history) + bool(sensitivity)) * history_draws,
         },
         "baseline": describe_baseline(baseline),
         "baseline_single_market_runs": {
@@ -412,10 +422,7 @@ def run_monte_carlo(
         ],
         "long_run": describe(long_run),
         "long_run_baseline": describe(long_run_baseline),
-        "roster_view": {
-            "baseline": describe_baseline(simulate(roster_view, base, rng)),
-            "strategies": describe(roster_output),
-        },
+        "roster_view": sensitivity,
     }
     quantiles = [0.05, 0.25, 0.5, 0.75, 0.95]
     used = np.stack(

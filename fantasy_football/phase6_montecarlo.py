@@ -40,6 +40,42 @@ def settle(cover: np.ndarray, net_odds: np.ndarray) -> np.ndarray:
     return np.where(cover > 0, net_odds, np.where(cover < 0, -1.0, 0.0))
 
 
+def fair_home_probability(home_net: np.ndarray, away_net: np.ndarray) -> np.ndarray:
+    """Return the home win probability implied by moneylines with the vig removed."""
+    home = 1.0 / (1.0 + home_net)
+    return home / (home + 1.0 / (1.0 + away_net))
+
+
+def ranked_margin_errors(null_errors: np.ndarray) -> np.ndarray:
+    """Return the sorted margin errors of the pool with both signs."""
+    return np.sort(np.concatenate([null_errors[:, 0], -null_errors[:, 0]]))
+
+
+def no_edge_results(
+    rng: np.random.Generator,
+    spread_line: np.ndarray,
+    total_line: np.ndarray,
+    fair_home: np.ndarray,
+    null_errors: np.ndarray,
+    ranked: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Draw results for a bettor with no information beyond the closing line.
+
+    Margin and total are the closing line plus a historical line error with a
+    random margin sign. The winner follows the vig-free moneyline through the
+    quantile of the same margin error, so every market loses only its margin.
+    """
+    shape = spread_line.shape  # (n, g)
+    error = null_errors[rng.integers(0, len(null_errors), shape)]
+    sign = rng.choice([-1.0, 1.0], size=shape)
+    margin_error = sign * error[..., 0]
+    below = np.searchsorted(ranked, margin_error, side="left")
+    ties = np.searchsorted(ranked, margin_error, side="right") - below
+    quantile = (below + ties * rng.random(shape)) / len(ranked)
+    winner = np.where(quantile > 1.0 - fair_home, 1.0, -1.0)
+    return spread_line + margin_error, total_line + error[..., 1], winner
+
+
 def kelly_fraction(probability: np.ndarray, net_odds: np.ndarray) -> np.ndarray:
     """Return the full-Kelly stake fraction, zero when the bet has no edge."""
     edge = probability * net_odds - (1.0 - probability)
@@ -224,7 +260,7 @@ def simulate(
     outputs: dict[str, list[np.ndarray]] = {}
     ranked = None
     if null_errors is not None:
-        ranked = np.sort(np.concatenate([null_errors[:, 0], -null_errors[:, 0]]))
+        ranked = ranked_margin_errors(null_errors)
     for start in range(0, draws, batch):
         stop = min(start + batch, draws)
         part = {name: values[start:stop] for name, values in strategies.items()}
@@ -277,17 +313,14 @@ def _simulate_batch(
         total = arrays.total[index]
         winner = result
     else:
-        error = null_errors[rng.integers(0, len(null_errors), (size, slots))]
-        sign = rng.choice([-1.0, 1.0], size=(size, slots))
-        margin_error = sign * error[..., 0]
-        result = spread_line + margin_error
-        total = total_line + error[..., 1]
-        below = np.searchsorted(ranked, margin_error, side="left")
-        ties = np.searchsorted(ranked, margin_error, side="right") - below
-        quantile = (below + ties * rng.random((size, slots))) / len(ranked)
-        implied = 1.0 / (1.0 + arrays.net_odds[4:6][:, index])  # (2, n, g)
-        fair_home = implied[0] / implied.sum(axis=0)
-        winner = np.where(quantile > 1.0 - fair_home, 1.0, -1.0)
+        result, total, winner = no_edge_results(
+            rng,
+            spread_line,
+            total_line,
+            fair_home_probability(arrays.net_odds[4][index], arrays.net_odds[5][index]),
+            null_errors,
+            ranked,
+        )
 
     prices = _prices(arrays, part["pricing"], index)  # (n, 6, g)
     margin_gap = model_margin - spread_line

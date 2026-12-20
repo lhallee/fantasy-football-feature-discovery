@@ -238,9 +238,18 @@ def bankroll_fan(
 
 
 def return_distribution(
-    inputs: dict, summary: dict, draws: int, note: str, path: Path
+    inputs: dict,
+    summary: dict,
+    draws: int,
+    note: str,
+    path: Path,
+    subject: str = "",
 ) -> Path:
-    """Histogram of realized season returns across sampled strategies."""
+    """Histogram of realized season returns across sampled strategies.
+
+    ``subject`` names the signal in front of the title when it is not the
+    reference model.
+    """
     values = inputs["realized_returns"]
     realized = summary["realized"]
     baseline = summary["baseline"]["all"]["return_on_bankroll"]
@@ -252,6 +261,8 @@ def return_distribution(
         if share < 0.5
         else f"{100 * share:.0f}% of betting plans have made money so far"
     )
+    if subject:
+        title = f"{subject}: {title}"
     subtitle = (
         f"2026 season-to-date return on starting bankroll across {draws:,} "
         "simulated staking plans, actual results. Outer 1% of plans not shown."
@@ -584,4 +595,265 @@ def summary_card(
         axis.text(0.08, 0.82, label, fontsize=9.5, color=MUTED, va="center")
         axis.text(0.08, 0.5, value, fontsize=26, fontweight="semibold", va="center")
         axis.text(0.08, 0.18, detail, fontsize=9, color=MUTED, va="center")
+    return _save(figure, path)
+
+
+def _tall(figure: Figure, height: float, left: float, right: float) -> None:
+    """Keep the title block and note at fixed distances on a taller figure."""
+    title, subtitle, note = figure.texts[:3]
+    title.set_y(1.0 - 0.32 / height)
+    subtitle.set_y(1.0 - 0.685 / height)
+    note.set_y(0.174 / height)
+    figure.subplots_adjust(
+        left=left, right=right, top=1.0 - 1.3 / height, bottom=0.95 / height
+    )
+
+
+def _row_axis(axis: Axes, labels: list[str]) -> None:
+    axis.grid(axis="y", visible=False)
+    axis.grid(axis="x", color=GRID, linewidth=1.0)
+    axis.set_yticks(range(len(labels)))
+    axis.set_yticklabels(labels, color=INK, fontsize=9.5)
+    axis.set_ylim(-0.7, len(labels) - 0.3)
+    axis.spines["bottom"].set_visible(False)
+
+
+def strategy_holdout(
+    pooled: pd.DataFrame, no_edge: float, span: str, note: str, path: Path
+) -> Path:
+    """Held-out return on stake of every strategy with its resampling interval."""
+    rows = pooled.sort_values("return_on_stake").reset_index(drop=True)
+    clear = int((rows["interval_low"] > 0).sum())
+    ahead = int((rows["return_on_stake"] > 0).sum())
+    title = f"None of {len(rows)} strategies clearly beat break-even in {span}"
+    if clear:
+        title = f"{clear} of {len(rows)} strategies clearly beat break-even in {span}"
+    subtitle = (
+        f"Return per dollar staked in {span}, flat stakes at closing prices. Bars are "
+        f"95% intervals; {ahead} of {len(rows)} finished above zero."
+    )
+    height = 2.6 + 0.3 * len(rows)
+    figure, (axis,) = _figure(title, subtitle, note, size=(10.0, height))
+    _tall(figure, height, 0.33, 0.83)
+    _row_axis(axis, rows["label"].tolist())
+    for position, row in rows.iterrows():
+        dark, light = (BLUE_DARK, BLUE_BAND) if row["blind"] else (GRAY_DARK, GRAY)
+        axis.hlines(
+            position,
+            row["interval_low"],
+            row["interval_high"],
+            color=light,
+            linewidth=4,
+        )
+        axis.plot(
+            row["return_on_stake"],
+            position,
+            "o",
+            markersize=8,
+            color=dark,
+            markeredgecolor=SURFACE,
+            markeredgewidth=2,
+            zorder=5,
+        )
+        axis.annotate(
+            f"{_percent(row['return_on_stake'])}  \u00b7  {int(row['bets']):,} bets",
+            xy=(1.0, position),
+            xycoords=("axes fraction", "data"),
+            xytext=(8, 0),
+            textcoords="offset points",
+            fontsize=9,
+            va="center",
+            ha="left",
+            annotation_clip=False,
+        )
+    _reference(axis, 0.0, "Break-even", vertical=True)
+    axis.axvline(no_edge, color=GRAY_DARK, linewidth=1.5, dashes=(2, 3), zorder=2)
+    axis.annotate(
+        f"No-edge average {_percent(no_edge)}",
+        xy=(no_edge, 0.0),
+        xycoords=("data", "axes fraction"),
+        xytext=(-6, 4),
+        textcoords="offset points",
+        ha="right",
+        va="bottom",
+        fontsize=9,
+        color=MUTED,
+    )
+    handles = [
+        plt.Line2D([], [], marker="o", linestyle="", color=BLUE_DARK, markersize=7),
+        plt.Line2D([], [], marker="o", linestyle="", color=GRAY_DARK, markersize=7),
+    ]
+    figure.legend(
+        handles,
+        ["New strategy", "Built on the original signal, whose results were known"],
+        loc="upper left",
+        bbox_to_anchor=(0.037, 1.0 - 0.86 / height),
+        ncols=2,
+        frameon=False,
+        fontsize=9.5,
+        labelcolor=MUTED,
+        handletextpad=0.3,
+        columnspacing=1.8,
+    )
+    _percent_axis(axis, "x")
+    return _save(figure, path)
+
+
+def development_versus_holdout(
+    units: pd.DataFrame, decision: dict, spans: tuple[str, str], note: str, path: Path
+) -> Path:
+    """Each unit's return in the seasons used to choose against the held-out ones."""
+    selected = decision["selected"]
+    title = f"No strategy made money in {spans[0]}, so none reached the test"
+    if decision["evidence_of_edge"]:
+        title = f"A strategy chosen on {spans[0]} kept its edge in {spans[1]}"
+    elif selected and all(test["holdout_return_on_stake"] < 0 for test in selected):
+        title = f"The best strategies of {spans[0]} lost money in {spans[1]}"
+    elif selected:
+        title = f"The best strategies of {spans[0]} did not beat chance in {spans[1]}"
+    both = decision["positive_in_both"]
+    subtitle = (
+        f"Return per dollar staked for {len(units)} strategy-market pairs. "
+        f"{decision['development_positive_units']} made money in {spans[0]}; "
+        f"{both} of those also did in {spans[1]}."
+    )
+    figure, (axis,) = _figure(title, subtitle, note)
+    figure.subplots_adjust(top=0.74)
+    axis.grid(axis="x", color=GRID, linewidth=1.0)
+    for blind, color in ((False, GRAY_DARK), (True, BLUE)):
+        part = units[units["blind"] == blind]
+        axis.plot(
+            part["development"],
+            part["holdout"],
+            "o",
+            markersize=8,
+            color=color,
+            markeredgecolor=SURFACE,
+            markeredgewidth=1.5,
+            alpha=0.9,
+            zorder=3 + blind,
+        )
+    names = {test["unit"] for test in selected}
+    chosen = units[units["unit"].isin(names)].sort_values("holdout", ascending=False)
+    offsets = [(10, 12), (10, -14), (-10, -14)]
+    for (_, row), offset in zip(chosen.iterrows(), offsets):
+        axis.plot(
+            row["development"],
+            row["holdout"],
+            "o",
+            markersize=11,
+            color=ORANGE,
+            markeredgecolor=SURFACE,
+            markeredgewidth=2,
+            zorder=6,
+        )
+        axis.annotate(
+            row["label"],
+            xy=(row["development"], row["holdout"]),
+            xytext=offset,
+            textcoords="offset points",
+            fontsize=9.5,
+            ha="left" if offset[0] > 0 else "right",
+            va="center",
+        )
+    axis.axhline(0.0, color=MUTED, linewidth=1.5, dashes=(6, 4), zorder=2)
+    axis.axvline(0.0, color=MUTED, linewidth=1.5, dashes=(6, 4), zorder=2)
+    handles = [
+        plt.Line2D([], [], marker="o", linestyle="", color=ORANGE, markersize=8),
+        plt.Line2D([], [], marker="o", linestyle="", color=BLUE, markersize=7),
+        plt.Line2D([], [], marker="o", linestyle="", color=GRAY_DARK, markersize=7),
+        plt.Line2D([], [], color=MUTED, linewidth=1.5, dashes=(6, 4)),
+    ]
+    figure.legend(
+        handles,
+        [
+            f"Chosen on {spans[0]}",
+            "Other new strategies",
+            "Built on the original signal",
+            "Break-even",
+        ],
+        loc="upper left",
+        bbox_to_anchor=(0.037, 0.845),
+        ncols=4,
+        frameon=False,
+        fontsize=9.5,
+        labelcolor=MUTED,
+        handletextpad=0.3,
+        columnspacing=1.6,
+    )
+    _percent_axis(axis, "x")
+    _percent_axis(axis, "y")
+    axis.set_xlabel(f"{spans[0]} return on stake (used to choose)", fontsize=9.5)
+    axis.set_ylabel(f"{spans[1]} return on stake (held out)", fontsize=9.5)
+    return _save(figure, path)
+
+
+def learner_accuracy(
+    accuracy: pd.DataFrame, spans: tuple[str, str], note: str, path: Path
+) -> Path:
+    """How far each learner's margin error sits from the closing spread's."""
+    frame = accuracy.assign(
+        excess=accuracy["model_margin_mae"] - accuracy["line_margin_mae"]
+    )
+    wide = frame.pivot(index="label", columns="group", values="excess")
+    wide = wide.sort_values("holdout", ascending=False)
+    better = int((wide["holdout"] < 0).sum())
+    title = "Every learner missed the final margin by more than the closing spread"
+    if better:
+        title = (
+            f"{better} of {len(wide)} learners beat the closing spread on the margin"
+        )
+    subtitle = (
+        "Extra points of average error in the final margin compared with the closing "
+        "spread. Zero means as accurate as the market."
+    )
+    height = 2.6 + 0.34 * len(wide)
+    figure, (axis,) = _figure(title, subtitle, note, size=(10.0, height))
+    _tall(figure, height, 0.3, 0.9)
+    _row_axis(axis, wide.index.tolist())
+    positions = np.arange(len(wide))
+    axis.hlines(
+        positions, wide["development"], wide["holdout"], color=GRID, linewidth=2.5
+    )
+    for column, color in (("development", GRAY_DARK), ("holdout", BLUE)):
+        axis.plot(
+            wide[column],
+            positions,
+            "o",
+            markersize=9,
+            color=color,
+            markeredgecolor=SURFACE,
+            markeredgewidth=2,
+            zorder=5,
+        )
+    for position, value in enumerate(wide["holdout"]):
+        axis.annotate(
+            f"{value:+.2f}".replace("-", "\u2212"),
+            xy=(1.0, position),
+            xycoords=("axes fraction", "data"),
+            xytext=(8, 0),
+            textcoords="offset points",
+            fontsize=9,
+            va="center",
+            ha="left",
+            annotation_clip=False,
+        )
+    _reference(axis, 0.0, "Closing spread", vertical=True)
+    handles = [
+        plt.Line2D([], [], marker="o", linestyle="", color=color, markersize=7)
+        for color in (GRAY_DARK, BLUE)
+    ]
+    figure.legend(
+        handles,
+        [spans[0], f"{spans[1]} (value at right)"],
+        loc="upper left",
+        bbox_to_anchor=(0.037, 1.0 - 0.86 / height),
+        ncols=2,
+        frameon=False,
+        fontsize=9.5,
+        labelcolor=MUTED,
+        handletextpad=0.3,
+        columnspacing=1.8,
+    )
+    axis.set_xlabel("Points of extra error per game", fontsize=9.5)
     return _save(figure, path)

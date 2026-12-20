@@ -1,0 +1,88 @@
+{
+  "plan_version": 2,
+  "phase": 6,
+  "title": "Stacked game learners and adjacent betting strategies",
+  "locked_at_utc": "2026-12-20T06:33:47+00:00",
+  "lock_statement": "Written after the plan_v1 results and before any learner or strategy below was fit or scored. The 2021-2026 results of the plan_v1 signal (sum_ols here) were already known, so every strategy derived from it is marked not blind and is reported but cannot satisfy the decision rule.",
+  "question": "Does any learner or rule built on the weekly player projections, game-day absences, and preseason injury probabilities find bets that beat the closing line?",
+  "inputs": {
+    "player_projections": "experiments/phase6/artifacts/player_predictions.parquet: walk-forward weekly projections from plan_v1 (2020-2026; ten seeds for 2026)",
+    "team_block": "Per team and game, 23 values: the projection of the best active quarterback, the two best backs, the three best receivers, the best tight end, and the sum of the rest at each position; the active total; projected points of game-day inactive players by position, their maximum, and their count; preseason injury probability weighted by projection and for the starting quarterback; and four team-form averages already in the weekly table (points scored, fantasy points scored, opponent fantasy points allowed, opponent points allowed)",
+    "injury_probabilities": "Phase 4 selected classifier (extra_trees_all_leaf50): development predictions 2017-2021, audit predictions 2022-2024, and the 2026 forecast, each made for a season the model had not seen. None was stored for 2025; those values are missing and imputed by the training median.",
+    "leakage_rule": "A learner for week w is fit on games with period before w. Its inputs for those games are projections that were made before those games."
+  },
+  "strategies": {
+    "reference": {
+      "sum_ols": "plan_v1 mapping: summed active projections through a three-variable regression (not blind)"
+    },
+    "stack": {
+      "stack_ridge": "Ridge regression of team score on the team block, the opponent's block, and home field (47 inputs); penalty chosen inside each fit by leave-one-out",
+      "stack_boost_shallow": "Histogram gradient boosting, depth 2, rate 0.05, 150 rounds, leaf 30, L2 1.0, same inputs",
+      "stack_boost_deep": "Histogram gradient boosting, depth 3, rate 0.03, 300 rounds, leaf 20, L2 1.0, same inputs",
+      "stack_trees": "Extra Trees, 400 trees, leaf 15, half the inputs per split, same inputs",
+      "stack_blend": "Mean of stack_ridge, stack_boost_shallow, and stack_trees",
+      "stack_ridge_rescaled": "stack_ridge margins and totals re-centred and stretched to the closing lines' mean and spread in earlier games"
+    },
+    "rescaled_reference": {
+      "sum_ols_rescaled": "sum_ols with the same re-centring and stretch (not blind)"
+    },
+    "line_aware": {
+      "miss_ridge": "Ridge regression of the closing line's error (result minus spread, total minus total line) on both team blocks, both lines, and the vig-free home win probability (49 inputs); forecast is the line plus the predicted error",
+      "miss_boost": "Histogram gradient boosting (shallow configuration) on the same target and inputs",
+      "cover_logit": "Logistic regression (L2 chosen by five-fold log loss) for home cover and for over; probability mapped to a gap in points through the closing line's historical error spread",
+      "cover_boost": "Histogram gradient boosting classifier (depth 2, rate 0.05, 150 rounds, leaf 30) for the same two targets"
+    },
+    "contrarian": {
+      "fade_sum_ols": "The side opposite sum_ols (not blind)",
+      "fade_stack_ridge": "The side opposite stack_ridge"
+    },
+    "filter": {
+      "agree": "sum_ols and stack_ridge on the same side; gap is their mean (not blind)",
+      "favorites_only": "sum_ols spread signals that side with the favorite (not blind)",
+      "absences_against": "Spread side against the team with more projected points inactive; gap is the difference in inactive points",
+      "absences_with": "The opposite side of absences_against"
+    },
+    "upset": {
+      "upset_logit": "Logistic regression for an outright underdog win from the underdog block, the favorite block, home field, the spread size, the total, and the logit of the vig-free underdog probability",
+      "upset_boost": "Histogram gradient boosting classifier on the same inputs",
+      "upset_sum_ols": "Underdog moneyline when sum_ols has the underdog winning outright (not blind)",
+      "upset_stack_ridge": "Underdog moneyline when stack_ridge has the underdog winning outright"
+    }
+  },
+  "units": {
+    "definition": "A unit is one strategy in one market (spread, total, or moneyline), settled at closing lines and closing prices with one-unit flat stakes.",
+    "spread_and_total_rule": "Bet the strategy's side when the absolute gap between its forecast and the closing line is at least the strategy's 2021-2024 median absolute gap in that market (games with a non-zero gap only).",
+    "moneyline_rule": "Same trigger and side as the spread unit.",
+    "upset_rule": "Learners: underdog moneyline when the model probability exceeds the vig-free probability by at least 0.05. Rules: underdog moneyline whenever the strategy has the underdog winning outright.",
+    "eligible": "At least 100 bets in 2021-2024 and at least 50 in 2025-2026."
+  },
+  "split": {
+    "development": "2021-2024 (1,087 games)",
+    "holdout": "2025-2026 to date (481 games)",
+    "note": "Learners are never tuned on results; their settings are fixed above. Development results choose which units are tested."
+  },
+  "decision_rule": {
+    "selection": "The three eligible blind units with the highest 2021-2024 return on stake, each required to be above zero.",
+    "test": "Each selected unit's 2025-2026 return on stake is compared with 20,000 no-edge holdout periods (closing line plus a random 2010-2024 line error; winners at vig-free moneyline probabilities) for the same bets. Evidence of an edge requires a one-sided p-value below 0.05 / 3 for at least one selected unit.",
+    "otherwise": "No evidence of an edge. A positive holdout return for a unit that was not selected on development is not evidence."
+  },
+  "descriptive": [
+    "Margin and total error of every forecasting strategy against the closing line, development and holdout",
+    "Return on stake with a within-week resampling interval for every unit, development and holdout",
+    "Rank correlation between development and holdout return on stake across eligible units",
+    "The best holdout unit of all against the no-edge distribution of the best of all eligible units",
+    "Results for units that are not blind, labeled as such"
+  ],
+  "monte_carlo": {
+    "selected": "The stack-family strategy and the line-aware strategy with the highest pooled 2021-2024 return on stake across their spread, total, and moneyline units.",
+    "runs": "For each, the plan_v1 Monte Carlo on 2026: 250,000 sampled plans on actual results, within-week resampling, and the no-edge null; 100,000 baseline seasons; 50,000 plans per season for 2021-2025; ten model seeds.",
+    "thresholds": "Baseline thresholds are the strategy's 2021-2024 median absolute gaps; sampled thresholds range from zero to the 2021-2024 85th percentile.",
+    "confidence_scale": "The closing line's error spread in earlier games converts a gap to a win probability for Kelly staking.",
+    "random_seed": 20261220
+  },
+  "known_before_lock": {
+    "sum_ols_2021_2026": "Pooled baseline return on stake -4.0% (spread), -9.3% (total), -8.0% (moneyline); by season in experiments/phase6/RESULTS.md",
+    "sum_ols_information": "Regression of the final margin on the closing spread and the sum_ols margin over 1,568 games: spread 1.06 (SE 0.07), model 0.01 (SE 0.13)",
+    "not_predeclared_hint": "At total gaps of 3.5 points or more the side opposite sum_ols won 247 of 455 decided bets in 2021-2026"
+  }
+}
